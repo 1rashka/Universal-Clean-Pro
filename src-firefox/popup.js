@@ -203,7 +203,7 @@ exportBtn.onclick = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'ucp-backup-v7.11.0.json';
+    a.download = 'ucp-backup-v7.11.1.json';
     a.click();
     URL.revokeObjectURL(url);
   });

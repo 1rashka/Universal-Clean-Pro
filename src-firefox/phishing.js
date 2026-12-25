@@ -9,7 +9,7 @@
     'yandex.ru', 'ya.ru', 'yandex.net', 'yastatic.net', 'yandexcloud.net', 'yandex.com', 'yandex.by', 'yandex.kz', 'passport.yandex.ru', 'dzen.ru', 'kinopoisk.ru',
     'avito.ru', 'ozon.ru', 'wildberries.ru', 'wb.ru', 'market.yandex.ru', 'megamarket.ru',
     'drom.ru', 'auto.ru', 'cian.ru', 'hh.ru', 'telegram.org', 'web.telegram.org',
-    'whatsapp.com', 'google.com', 'youtube.com', 'github.com', 'qwen.ai', 'deepseek.com', 'claude.ai', 'anthropic.com', 'openai.com', 'chatgpt.com', 'grok.com', 'x.ai', 'apple.com', 'microsoft.com', 'steampowered.com'
+    'whatsapp.com', 'google.com', 'youtube.com', 'github.com', 'github.io', 'qwen.ai', 'deepseek.com', 'claude.ai', 'anthropic.com', 'openai.com', 'chatgpt.com', 'grok.com', 'x.ai', 'apple.com', 'microsoft.com', 'steampowered.com'
   ];
 
   const MULTI_TLDS = ['co.uk', 'org.uk', 'gov.uk', 'com.ru', 'net.ru', 'org.ru', 'gov.ru', 'msk.ru', 'spb.ru', 'com.ua', 'com.kz', 'com.by', 'com.tr'];
