@@ -169,6 +169,7 @@
   let lastStatus = 'init';
 
   function runSecurityAudit() {
+  if (!chrome.runtime || !chrome.runtime.id) return;
     chrome.storage.local.get(['trustedSites'], (res) => {
       const trusted = Array.isArray(res.trustedSites) ? res.trustedSites : new Array();
       const result = trusted.includes(host)

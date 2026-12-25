@@ -199,7 +199,7 @@ function scanPage() {
   if (isMailRu) {
     let count = 0;
     MAIL_SELECTORS.forEach(sel => { try { count += document.querySelectorAll(sel).length; } catch (e) {} });
-    chrome.runtime.sendMessage({ type: 'UCP_COUNT', count, isFrame: window.top !== window.self }).catch(() => {});
+    try { if (chrome.runtime && chrome.runtime.id) chrome.runtime.sendMessage({ type: 'UCP_COUNT', count, isFrame: window.top !== window.self }).catch(() => {}); } catch (e) {}
     return;
   }
   scanRoot(document.body);
