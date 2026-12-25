@@ -2,7 +2,7 @@ let isDisabled = false;
 let scanTimer = null;
 const host = location.hostname.replace(/^www\./, '');
 const isMailRu = host === 'mail.ru' || host.endsWith('.mail.ru');
-const isAvito = host === 'avito.ru' || host.endsWith('.avito.ru'); const isSdamGia = host === 'sdamgia.ru' || host.endsWith('.sdamgia.ru'); if (isSdamGia) return;
+const isAvito = host === 'avito.ru' || host.endsWith('.avito.ru'); const isSdamGia = host === 'sdamgia.ru' || host.endsWith('.sdamgia.ru'); 
 
 const MAIL_SELECTORS = [
   'div[class]:has(> div > div > div > div[data-promo-id="right-column-noads"])',
@@ -141,28 +141,57 @@ function watchVideoAds() {
   }
 }
 
-function hideMailRuZenFeed() {
+function hideSvelteMailWidgets() {
+  if (!isMailRu || isDisabled) return;
+  document.querySelectorAll('.widgets-wrapper, .info-widgets, [class*="widgets-wrapper"], [class*="info-widgets"]').forEach((el) => {
+    if (el && el !== document.body && el !== document.documentElement) {
+      el.style.setProperty('display', 'none', 'important');
+    }
+  });
+}
+function hideClosedShadowFeed() {
   if (!isMailRu || isDisabled || !document.documentElement.classList.contains('ucp-hide-recs')) return;
-  document.querySelectorAll('a, button, span, div').forEach((el) => {
-    if (el.children.length > 2) return;
-    const txt = (el.textContent || '').trim();
-    if (txt === 'Дзен' || txt === '+ Дзен') {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < 220) return;
-      let box = el.parentElement;
-      for (let i = 0; i < 6 && box && box !== document.body; i++) {
-        if (box.querySelector('input') || box.querySelectorAll('a[href*="news.mail.ru"]').length > 6) break;
-        if (box.querySelectorAll('a').length >= 4 && box.getBoundingClientRect().height > 250) {
-          hideEl(box);
-          break;
-        }
-        box = box.parentElement;
+  document.querySelectorAll('div, section, aside').forEach((el) => {
+    if (el === document.body || el === document.documentElement) return;
+    if (el.querySelector('input, form, nav, header, a')) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top > 320 && rect.width > 450 && rect.height > 250) {
+      if ((el.innerText || '').trim().length === 0) {
+        el.style.setProperty('display', 'none', 'important');
       }
     }
   });
 }
+function nukeMailRuZenTabsAndFeed() {
+  if (!isMailRu || isDisabled || !document.documentElement.classList.contains('ucp-hide-recs')) return;
+  document.querySelectorAll('div, section').forEach((el) => {
+    if (el === document.body || el === document.documentElement) return;
+    if (el.querySelector('input[type="text"], input[type="search"]')) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top > 300 && rect.height > 200 && rect.width > 500) {
+      const t = el.textContent || '';
+      if (t.includes('Дзен') && t.includes('читали')) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    }
+  });
+}
+function hideMailRuZenIframe() {
+  if (!isMailRu || isDisabled || !document.documentElement.classList.contains('ucp-hide-recs')) return;
+  document.querySelectorAll('iframe').forEach((f) => {
+    const rect = f.getBoundingClientRect();
+    if (rect.top > 250 && rect.width > 400) {
+      hideEl(f);
+      if (f.parentElement && f.parentElement.children.length <= 2) hideEl(f.parentElement);
+    }
+  });
+}
 function scanPage() {
-  hideMailRuZenFeed();
+  if (isSdamGia) return;
+  hideMailRuZenIframe();
+  nukeMailRuZenTabsAndFeed();
+  hideClosedShadowFeed();
+  hideSvelteMailWidgets();
   if (isDisabled || isSdamGia) return;
   applySavedCustom();
   watchVideoAds();
@@ -299,3 +328,13 @@ chrome.runtime.sendMessage({ type: 'CHECK_PAUSED', url: location.href }, (resp) 
     }
   });
 });
+if (isMailRu) {
+  let t = 0;
+  const iv = setInterval(() => {
+    if (++t > 16 || isDisabled) { clearInterval(iv); return; }
+    hideMailRuZenIframe();
+  nukeMailRuZenTabsAndFeed();
+  hideClosedShadowFeed();
+  hideSvelteMailWidgets();
+  }, 500);
+}
