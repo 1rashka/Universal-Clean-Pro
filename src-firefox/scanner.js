@@ -2,7 +2,7 @@ let isDisabled = false;
 let scanTimer = null;
 const host = location.hostname.replace(/^www\./, '');
 const isMailRu = host === 'mail.ru' || host.endsWith('.mail.ru');
-const isAvito = host === 'avito.ru' || host.endsWith('.avito.ru');
+const isAvito = host === 'avito.ru' || host.endsWith('.avito.ru'); const isSdamGia = host === 'sdamgia.ru' || host.endsWith('.sdamgia.ru'); if (isSdamGia) return;
 
 const MAIL_SELECTORS = [
   'div[class]:has(> div > div > div > div[data-promo-id="right-column-noads"])',
@@ -142,7 +142,7 @@ function watchVideoAds() {
 }
 
 function scanPage() {
-  if (isDisabled) return;
+  if (isDisabled || isSdamGia) return;
   applySavedCustom();
   watchVideoAds();
 

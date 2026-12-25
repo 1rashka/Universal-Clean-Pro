@@ -1,6 +1,6 @@
 <p align="center"><img src="logo.png" width="140" alt="Universal Clean Pro Logo"></p>
 
-# 🛡️ Universal Clean Pro (v7.9.1)
+# 🛡️ Universal Clean Pro (v7.11.0)
 
 Лёгкий, быстрый и полностью автономный блокировщик рекламы, трекеров и локальный модуль защиты от фишинга и сайтов-клонов для **Chrome / Chromium** и **Firefox / Android** (Manifest V3).
 
@@ -36,13 +36,13 @@
 ## 🚀 Установка
 
 ### Вариант 1: Chrome, Яндекс Браузер, Edge, Opera, Brave (ПК)
-1. Скачайте `Universal-Clean-Pro-v7.9.1-Chrome-Release.zip` из раздела **Releases** (или папки `releases/`) и распакуйте в постоянную папку.
+1. Скачайте `Universal-Clean-Pro-v7.11.0-Chrome-Release.zip` из раздела **Releases** (или папки `releases/`) и распакуйте в постоянную папку.
 2. Откройте `chrome://extensions` (или `browser://extensions` / `edge://extensions`).
 3. Включите **«Режим разработчика»** (в правом верхнем углу).
 4. Нажмите **«Загрузить распакованное расширение»** и выберите распакованную папку.
 
 ### Вариант 2: Firefox (ПК и Android)
-1. Скачайте `Universal-Clean-Pro-v7.9.1-Firefox-Android-Release.zip`.
+1. Скачайте `Universal-Clean-Pro-v7.11.0-Firefox-Android-Release.zip`.
 2. Установите через каталог дополнений Firefox (AMO) или через `about:debugging` → «Этот Firefox» → «Загрузить временное дополнение».
 
 ---
@@ -51,7 +51,7 @@
 
 * `src-chrome/` — исходный код версии для браузеров на движке Chromium (Manifest V3 Service Worker).
 * `src-firefox/` — исходный код версии, адаптированной под Firefox и Firefox для Android.
-* `releases/` — готовые к установке `.zip`-архивы версии `7.9.1`.
+* `releases/` — готовые к установке `.zip`-архивы версии `7.11.0`.
 
 ---
 
