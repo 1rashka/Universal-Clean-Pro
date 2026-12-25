@@ -35,8 +35,8 @@
 
 ## 🌐 Официальный сайт и установка
 
-* **Лендинг и интерактивное демо:** [https://github.io](https://github.io)
-* **Прямое скачивание архивов:** раздел [Releases](https://github.com)
+* **Лендинг и интерактивное демо:** [https://1rashka.github.io/Universal-Clean-Pro/](https://1rashka.github.io/Universal-Clean-Pro/)
+* **Прямое скачивание архивов:** раздел [Releases](https://github.com/releases)
 
 ### Установка на ПК (Chrome, Яндекс Браузер, Edge, Opera, Brave)
 1. Скачайте `Universal-Clean-Pro-v7.12.9-Chrome-Release.zip` и распакуйте в постоянную папку.
