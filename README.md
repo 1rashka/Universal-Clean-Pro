@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.png" width="140" alt="Universal Clean Pro Logo"></p>
+
 # 🛡️ Universal Clean Pro (v7.9.1)
 
 Лёгкий, быстрый и полностью автономный блокировщик рекламы, трекеров и локальный модуль защиты от фишинга и сайтов-клонов для **Chrome / Chromium** и **Firefox / Android** (Manifest V3).
