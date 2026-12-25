@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universal Clean Pro v7.12.9</title>
+<style>
+:root{--bg:#0b1120;--card:#111827;--b:#1f2937;--t:#f3f4f6;--m:#9ca3af;--a:#10b981;--bl:#0284c7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#0f292e,var(--bg) 55%);color:var(--t);line-height:1.6}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;color:var(--t);text-decoration:none}
+.gh{color:var(--m);text-decoration:none;padding:7px 14px;border:1px solid var(--b);border-radius:8px;font-size:.9rem}
+.gh:hover{color:#fff;border-color:var(--a)}
+.hero{text-align:center;padding:50px 0 36px}
+.tag{display:inline-block;background:#10b98124;color:#34d399;border:1px solid #10b9814d;padding:4px 14px;border-radius:99px;font-size:.85rem;font-weight:600;margin-bottom:16px}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.15;margin-bottom:14px}
+.sub{max-width:640px;margin:0 auto 28px;color:var(--m);font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{padding:13px 22px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;transition:.2s}
+.b1{background:linear-gradient(135deg,var(--a),var(--bl));color:#fff}
+.b2{background:var(--card);color:var(--t);border:1px solid var(--b)}
+.btn:hover{transform:translateY(-2px)}
+.box{background:var(--card);border:1px solid var(--b);border-radius:16px;padding:24px;margin-bottom:40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.tb{background:#1f2937;color:#fff;border:1px solid #374151;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600}
+.tb.on{background:var(--a);border-color:var(--a);color:#052e16}
+.mock{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr 240px;gap:16px}
+@media(max-width:720px){.mock{grid-template-columns:1fr}}
+.pg{background:#1e293b;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ad{background:#3f1d24;border:1px dashed #f43f5e;color:#fda4af;padding:12px;border-radius:8px;text-align:center;font-size:.88rem}
+.ad.off{display:none}
+.ok{display:none;background:#10b9811f;border:1px solid #10b9814d;color:#6ee7b7;padding:10px;border-radius:8px;font-size:.86rem}
+.ok.on{display:block}
+.txt{background:#0f172a;padding:12px;border-radius:8px;color:#cbd5e1;font-size:.9rem}
+.pop{background:#fff;color:#111827;border-radius:10px;padding:14px;font-size:.85rem}
+.pst{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:8px;border-radius:8px;font-weight:600;margin:10px 0}
+.pcnt{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:40px}
+.c{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:20px}
+.c h3{font-size:1.05rem;margin-bottom:8px}
+.c p,.st p{color:var(--m);font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.st{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:16px}
+.n{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;background:var(--a);color:#052e16;font-weight:800;border-radius:50%;margin-bottom:8px;font-size:.85rem}
+code{background:#1e293b;padding:2px 5px;border-radius:4px;color:#34d399;font-size:.82rem}
+footer{text-align:center;padding:24px 0;border-top:1px solid var(--b);color:var(--m);font-size:.88rem}
+footer a{color:var(--a);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<a href="#" class="logo"><svg width="28" height="28" viewBox="0 0 64 64" fill="none"><path d="M32 4L54 13V31C54 45 32 60 32 60C32 60 10 45 10 31V13L32 4Z" fill="#10b981"/><path d="M21 32L29 40L44 24" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Universal Clean Pro</a>
+<a href="https://github.com/1rashka/Universal-Clean-Pro" target="_blank" class="gh">GitHub</a>
+</header>
+<section class="hero">
+<div class="tag">Релиз v7.12.9 • Manifest V3 • 100% Локально</div>
+<h1>Чистый интернет без рекламы, трекеров и сайтов-клонов</h1>
+<p class="sub">Сверхлёгкое расширение (&lt; 100 КБ) для Chrome, Яндекс Браузера, Edge, Firefox и Android. Тихая маскировка скриптов без ошибок сети, полная очистка новой ленты Mail.ru и Сдам ГИА, локальный антифишинг-сканер без телеметрии.</p>
+<div class="btns">
+<a href="https://github.com/1rashka/Universal-Clean-Pro/releases/download/v7.12.9/Universal-Clean-Pro-v7.12.9-Chrome-Release.zip" class="btn b1">Скачать для Chrome / Яндекс / Edge</a>
+<a href="https://github.com/1rashka/Universal-Clean-Pro/releases/download/v7.12.9/Universal-Clean-Pro-v7.12.9-Firefox-Android-Release.zip" class="btn b2">Скачать для Firefox / Android</a>
+</div>
+</section>
+<section class="box">
+<div class="top"><div><h3>Интерактивное демо</h3><p style="color:var(--m);font-size:.88rem">Нажмите кнопку, чтобы проверить работу защиты</p></div><button id="tb" class="tb on">Защита: ВКЛЮЧЕНА</button></div>
+<div class="mock">
+<div class="pg">
+<div id="a1" class="ad off">Рекламный баннер Яндекс РСЯ + трекер Метрики (заблокировано)</div>
+<div id="ok" class="ok on">Рекламные скрипты подменены на заглушку <code>stub.js (200 OK)</code> — сайт работает без сбоев.</div>
+<div class="txt"><strong>Полезный контент страницы</strong><br>Статьи, формы входа, задания и навигация остаются нетронутыми благодаря <code>isSafeToHide()</code> и <code>WeakSet</code>.</div>
+<div id="a2" class="ad off">Всплывающий промо-блок и пиксель слежения (заблокировано)</div>
+</div>
+<div class="pop">
+<div style="font-weight:700">Universal Clean Pro <span style="float:right;color:#9ca3af;font-size:.75rem">v7.12.9</span></div>
+<div id="ps" class="pst">Сайт безопасен (локальная проверка)</div>
+<div class="pcnt"><span>Заблокировано</span><strong id="pc" style="font-size:1.1rem;color:#059669">14</strong></div>
+</div>
+</div>
+</section>
+<section class="grid">
+<div class="c"><h3>Тихая блокировка (DNR)</h3><p>Рекламные скрипты получают ответ <code>200 OK</code> вместо обрыва сети, а пиксели слежения блокируются наглухо.</p></div>
+<div class="c"><h3>Локальный антифишинг</h3><p>Алгоритм Левенштейна выявляет клоны банков и Госуслуг прямо в браузере в закрытом Shadow DOM.</p></div>
+<div class="c"><h3>Заточка под рунет</h3><p>Правила чистоты для Mail.ru, Авито и Сдам ГИА, автопропуск видеорекламы, разблокировка скролла и Пипетка.</p></div>
+<div class="c"><h3>100% Приватность</h3><p>Никакой телеметрии и облачных проверок. Все настройки хранятся только на вашем устройстве.</p></div>
+</section>
+<section class="box">
+<h2 style="text-align:center;font-size:1.4rem">Установка за 1 минуту (Chrome / Яндекс / Edge)</h2>
+<div class="steps">
+<div class="st"><div class="n">1</div><h4>Скачайте архив</h4><p>Загрузите ZIP выше и распакуйте в папку <code>D:\Mail.ru Guard</code>.</p></div>
+<div class="st"><div class="n">2</div><h4>Откройте расширения</h4><p>Перейдите на <code>chrome://extensions</code> или <code>browser://extensions</code>.</p></div>
+<div class="st"><div class="n">3</div><h4>Режим разработчика</h4><p>Включите <strong>Режим разработчика</strong> в правом верхнем углу.</p></div>
+<div class="st"><div class="n">4</div><h4>Загрузите папку</h4><p>Нажмите <strong>Загрузить распакованное</strong> и выберите папку.</p></div>
+</div>
+</section>
+<footer>Universal Clean Pro v7.12.9 • <a href="https://github.com/1rashka/Universal-Clean-Pro" target="_blank">GitHub</a> • Лицензия MIT</footer>
+</div>
+<script>
+const b=document.getElementById('tb'),a1=document.getElementById('a1'),a2=document.getElementById('a2'),ok=document.getElementById('ok'),ps=document.getElementById('ps'),pc=document.getElementById('pc');let on=true;
+b.onclick=()=>{on=!on;b.textContent=on?'Защита: ВКЛЮЧЕНА':'Защита: НА ПАУЗЕ';b.classList.toggle('on',on);a1.classList.toggle('off',on);a2.classList.toggle('off',on);ok.classList.toggle('on',on);ps.textContent=on?'Сайт безопасен (локальная проверка)':'Защита на паузе для этого сайта';ps.style.background=on?'#ecfdf5':'#fef3c7';ps.style.color=on?'#065f46':'#92400e';pc.textContent=on?'14':'0'};
+</script>
+</body>
+</html>
