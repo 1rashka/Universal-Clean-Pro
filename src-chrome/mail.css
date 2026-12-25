@@ -16,3 +16,13 @@ html:not(.ucp-disabled) .letter-list__react, html:not(.ucp-disabled) .letter-lis
 html.ucp-hide-recs:not(.ucp-disabled) :is(#smartmedia-lenta, .smartmedia-lenta, #pulse-lenta-root, .pulse-lenta, div[class*="zen"], div[class*="dzen"]),
 html.ucp-hide-recs:not(.ucp-disabled) div.feed__content:has(#pulse-lenta-root),
 html.ucp-hide-recs:not(.ucp-disabled) div[class]:has(a[href*="dzen.ru"]):not(:has(input, nav, a[href*="news.mail.ru"])) { display: none !important; }
+
+/* Скрытие обновлённой ленты Дзен на Mail.ru (v7.11.2) */
+html.ucp-hide-recs:not(.ucp-disabled) [data-testid*="zen"],
+html.ucp-hide-recs:not(.ucp-disabled) [id*="zen"],
+html.ucp-hide-recs:not(.ucp-disabled) [class*="zen-feed"],
+html.ucp-hide-recs:not(.ucp-disabled) [class*="ZenFeed"],
+html.ucp-hide-recs:not(.ucp-disabled) section:has(a[href*="dzen.ru"]),
+html.ucp-hide-recs:not(.ucp-disabled) div[class]:has(> div a[href*="dzen.ru"]):not(:has(input)) {
+  display: none !important;
+}

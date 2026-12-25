@@ -141,7 +141,28 @@ function watchVideoAds() {
   }
 }
 
+function hideMailRuZenFeed() {
+  if (!isMailRu || isDisabled || !document.documentElement.classList.contains('ucp-hide-recs')) return;
+  document.querySelectorAll('a, button, span, div').forEach((el) => {
+    if (el.children.length > 2) return;
+    const txt = (el.textContent || '').trim();
+    if (txt === 'Дзен' || txt === '+ Дзен') {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < 220) return;
+      let box = el.parentElement;
+      for (let i = 0; i < 6 && box && box !== document.body; i++) {
+        if (box.querySelector('input') || box.querySelectorAll('a[href*="news.mail.ru"]').length > 6) break;
+        if (box.querySelectorAll('a').length >= 4 && box.getBoundingClientRect().height > 250) {
+          hideEl(box);
+          break;
+        }
+        box = box.parentElement;
+      }
+    }
+  });
+}
 function scanPage() {
+  hideMailRuZenFeed();
   if (isDisabled || isSdamGia) return;
   applySavedCustom();
   watchVideoAds();
