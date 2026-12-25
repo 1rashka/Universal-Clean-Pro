@@ -1,0 +1,18 @@
+html:not(.ucp-disabled) div[class]:has(> div > div > div > div[data-promo-id="right-column-noads"]),
+html:not(.ucp-disabled) div[class]:has(> div > div > div:is([style*="width: 240px"], [style*="width: 250px"], [style*="width: 260px"], [style*="width: 300px"])),
+html:not(.ucp-disabled) div[class^="sc-"]:has(div.sc-1ymix5g),
+html:not(.ucp-disabled) div[class^="sc-"]:has(div.sc-12ipkfx),
+html:not(.ucp-disabled) div.sc-dfyv1g,
+html:not(.ucp-disabled) div[class]:has(> div > div > div > div.sc-hvsfq5),
+html:not(.ucp-disabled) div.widget__container:has([data-mnemo][data-bem]),
+html:not(.ucp-disabled) div.widget__container:has(> div.tv-widget),
+html:not(.ucp-disabled) div.widget__container:has(div.vk-video),
+html:not(.ucp-disabled) div.mediaTrendEmbed,
+html:not(.ucp-disabled) div.tgb-wrapper__trap,
+html:not(.ucp-disabled) div:has(> div.tgb-wrapper__trap),
+html:not(.ucp-disabled) iframe:is([src*="vkvideo"], [src*="vk.com"], [src*="an.yandex.ru"], [src*="ad.mail.ru"]),
+html:not(.ucp-disabled) div[class]:has([data-bem]):has([data-mnemo]):has(canvas):not(:has(input, a[href*="news.mail.ru"], a[href*="e.mail.ru"], a[href*="cloud.mail.ru"])) { display: none !important; }
+html:not(.ucp-disabled) .letter-list__react, html:not(.ucp-disabled) .letter-list__react > div, html:not(.ucp-disabled) .letter-list__react > div > div, html:not(.ucp-disabled) .ReactVirtualized__List { height: calc(100vh - 125px) !important; max-height: none !important; }
+html.ucp-hide-recs:not(.ucp-disabled) :is(#smartmedia-lenta, .smartmedia-lenta, #pulse-lenta-root, .pulse-lenta, div[class*="zen"], div[class*="dzen"]),
+html.ucp-hide-recs:not(.ucp-disabled) div.feed__content:has(#pulse-lenta-root),
+html.ucp-hide-recs:not(.ucp-disabled) div[class]:has(a[href*="dzen.ru"]):not(:has(input, nav, a[href*="news.mail.ru"])) { display: none !important; }

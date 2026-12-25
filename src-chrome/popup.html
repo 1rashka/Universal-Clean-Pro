@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 270px; font-family: system-ui, sans-serif; padding: 14px; margin: 0; background: #fff; color: #2c2d2e; }
+    .header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .header img { width: 28px; height: 28px; }
+    .header h3 { margin: 0; font-size: 15px; color: #059669; }
+    .domain { font-size: 12px; color: #6b7280; margin-bottom: 10px; word-break: break-all; }
+    .sec-box { border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; line-height: 1.35; }
+    .sec-safe { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .sec-danger { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; font-weight: 600; }
+    .stats { background: #ecfdf5; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .stats-label { font-size: 12px; color: #374151; }
+    .stats-num { font-size: 20px; font-weight: 700; color: #059669; }
+    button { width: 100%; padding: 8px 10px; margin-bottom: 6px; border: 1px solid #d1d5db; border-radius: 7px; cursor: pointer; background: #f9fafb; font-size: 12.5px; font-weight: 600; color: #111827; text-align: center; }
+    button:hover { background: #f3f4f6; }
+    button.active { background: #059669; color: #fff; border-color: #059669; }
+    button.picker { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .action-row { display: flex; gap: 6px; margin-bottom: 6px; }
+    .action-row button { margin-bottom: 0; flex: 1; padding: 7px 6px; }
+    button.paused-warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    button.paused-perm { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+    #reset-custom { font-size: 12px; color: #6b7280; display: none; }
+    #mail-controls { display: none; margin-bottom: 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
+    #mail-controls button { text-align: left; }
+    #wl-panel { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e7eb; }
+    .wl-add { display: flex; gap: 4px; margin-bottom: 8px; }
+    .wl-add input { flex: 1; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 12px; }
+    .wl-add button { width: auto; margin: 0; padding: 6px 10px; background: #059669; color: #fff; border-color: #059669; }
+    .wl-list { max-height: 110px; overflow-y: auto; font-size: 12px; }
+    .wl-item { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; background: #f3f4f6; border-radius: 5px; margin-bottom: 4px; }
+    .wl-del { color: #dc2626; cursor: pointer; font-weight: bold; padding: 0 4px; }
+    .backup-row { display: flex; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e7eb; }
+    .backup-row button { margin: 0; font-size: 11.5px; color: #4b5563; padding: 6px; }
+  </style>
+</head>
+<body>
+  <div class="header"><img src="icon128.png" alt="Icon"><h3>Universal Clean Pro</h3></div>
+  <div class="domain" id="domain-label">Загрузка...</div>
+  <div class="sec-box sec-safe" id="sec-box">Проверка безопасности...</div>
+  <div class="stats"><span class="stats-label">Заблокировано<br>на этом сайте:</span><span class="stats-num" id="counter">0</span></div>
+  <div id="mail-controls">
+    <button id="btn-std">Mail.ru: С рекомендациями</button>
+    <button id="btn-min">Mail.ru: Без рекомендаций</button>
+  </div>
+  <div class="action-row">
+    <button id="picker-btn" class="picker">Выбрать элемент</button>
+    <button id="unlock-btn">Разблокировать скролл</button>
+  </div>
+  <button id="reset-custom">Сбросить вырезанные вручную (0)</button>
+  <div class="action-row">
+    <button id="pause-btn">Пауза</button>
+    <button id="excl-btn">В исключения</button>
+  </div>
+  <button id="wl-open-btn">Список исключений (0)</button>
+  <div id="wl-panel">
+    <div class="wl-add">
+      <input type="text" id="wl-input" placeholder="Например: site.ru">
+      <button id="wl-add-btn">+</button>
+    </div>
+    <div class="wl-list" id="wl-list"></div>
+  </div>
+  <div class="backup-row">
+    <button id="export-btn">Сохранить бэкап</button>
+    <button id="import-btn">Загрузить</button>
+    <input type="file" id="import-file" accept=".json" style="display:none;">
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

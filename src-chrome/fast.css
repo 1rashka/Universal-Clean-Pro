@@ -1,0 +1,5 @@
+html:not(.ucp-disabled) :is([id^="yandex_rtb_"], [id^="adfox_"], ins.adsbygoogle, iframe[src*="an.yandex.ru"], iframe[src*="yandex.ru/ads"], iframe[src*="doubleclick.net"], iframe[src*="googlesyndication"], iframe[src*="adfox"], #ads_left, .ads_left, div[class^="adv-"], div[class*="avito-ads-container"], [data-marker="adv-badge-tag"], [data-element*="outclickBanner"]) {
+  display: none !important;
+}
+
+
