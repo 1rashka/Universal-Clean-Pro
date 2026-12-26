@@ -185,8 +185,13 @@
         chrome.runtime.sendMessage({ type: 'UCP_SECURITY', result }).catch(() => {});
       }
       if (result.status !== 'safe') {
-        showWarningBanner(result, host);
-      }
+      showWarningBanner(result, host);
+    } else if (bannerShown) {
+      if (guardObs) { guardObs.disconnect(); guardObs = null; }
+      bannerShown = false;
+      const existingBanner = document.getElementById('ucp-warning-banner');
+      if (existingBanner) existingBanner.remove();
+    }
     });
   }
 

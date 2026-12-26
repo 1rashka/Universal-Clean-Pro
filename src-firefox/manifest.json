@@ -1,14 +1,13 @@
 {
     "manifest_version":  3,
     "name":  "Universal Clean Pro",
-    "version":  "7.21.1",
+    "version":  "7.22.0",
     "description":  "Блокировщик рекламы, трекеров и локальная защита от фишинга и сайтов-клонов",
     "icons":  {
                   "128":  "icon128.png"
               },
     "permissions":  [
                         "declarativeNetRequest",
-                        "declarativeNetRequestFeedback",
                         "storage",
                         "tabs"
                     ],
@@ -58,11 +57,11 @@
                                                 "http://*/*",
                                                 "https://*/*"
                                             ],
-                                "all_frames":  false,
                                 "run_at":  "document_idle",
                                 "js":  [
                                            "phishing.js"
-                                       ]
+                                       ],
+                                "all_frames":  true
                             },
                             {
                                 "matches":  [
@@ -110,5 +109,11 @@
                    "default_popup":  "popup.html",
                    "default_icon":  "icon128.png",
                    "default_title":  "Universal Clean Pro"
-               }
+               },
+    "browser_specific_settings":  {
+                                      "gecko":  {
+                                                    "id":  "universal-clean-pro@1rashka.github.io",
+                                                    "strict_min_version":  "121.0"
+                                                }
+                                  }
 }

@@ -1,7 +1,7 @@
 {
     "manifest_version":  3,
     "name":  "Universal Clean Pro",
-    "version":  "7.21.1",
+    "version":  "7.22.0",
     "description":  "Блокировщик рекламы, трекеров и локальная защита от фишинга и сайтов-клонов",
     "icons":  {
                   "128":  "icon128.png"

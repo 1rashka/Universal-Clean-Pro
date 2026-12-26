@@ -101,6 +101,22 @@ test('1. Manifest V3 и все файлы из него существуют', (
   }
 });
 
+
+test('1b. Firefox manifest имеет gecko.id и не содержит Chrome-only permissions (F-2, F-3)', () => {
+  const ff = JSON.parse(fs.readFileSync(path.join(firefoxDir, 'manifest.json'), 'utf8'));
+  assert.ok(ff.browser_specific_settings && ff.browser_specific_settings.gecko && ff.browser_specific_settings.gecko.id, 'Отсутствует gecko.id');
+  assert.ok(ff.browser_specific_settings.gecko.strict_min_version, 'Отсутствует strict_min_version');
+  assert.ok(!ff.permissions.includes('declarativeNetRequestFeedback'), 'declarativeNetRequestFeedback запрещён в Firefox');
+});
+
+test('1c. Синхронизация phishing.js all_frames между Chrome и Firefox (F-4)', () => {
+  const ch = JSON.parse(fs.readFileSync(path.join(chromeDir, 'manifest.json'), 'utf8'));
+  const ff = JSON.parse(fs.readFileSync(path.join(firefoxDir, 'manifest.json'), 'utf8'));
+  const chPh = ch.content_scripts.find(cs => cs.js && cs.js.includes('phishing.js'));
+  const ffPh = ff.content_scripts.find(cs => cs.js && cs.js.includes('phishing.js'));
+  assert.ok(chPh && ffPh, 'phishing.js должен быть в обоих манифестах');
+  assert.equal(ffPh.all_frames, chPh.all_frames, 'all_frames должен совпадать');
+});
 test('2. rules.json — строгий массив правил без дублей ID', () => {
   for (const dir of [chromeDir, firefoxDir]) {
     const rules = JSON.parse(fs.readFileSync(path.join(dir, 'rules.json'), 'utf8'));
