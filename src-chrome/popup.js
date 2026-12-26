@@ -203,7 +203,7 @@ exportBtn.onclick = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = "ucp-backup-v + chrome.runtime.getManifest().version + .json";
+    a.download = `ucp-backup-v${chrome.runtime.getManifest().version}.json`;
     a.click();
     URL.revokeObjectURL(url);
   });
@@ -260,7 +260,7 @@ importFile.onchange = (e) => {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     const tab = tabs && tabs[0];
     if (!tab || !tab.url || !tab.url.startsWith('http')) { sBtn.style.display = 'none'; return; }
-    const host = new URL(tab.url).hostname;
+    const host = new URL(tab.url).hostname.replace(/^www\./, '');
     chrome.storage.local.get(['sandboxHosts'], (res) => {
       const list = Array.isArray(res.sandboxHosts) ? res.sandboxHosts : [];
       const active = list.includes(host);

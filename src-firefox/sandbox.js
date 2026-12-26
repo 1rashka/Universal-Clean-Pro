@@ -5,7 +5,7 @@
   if (window.top !== window.self || !chrome.storage || !chrome.storage.local) return;
 
   chrome.storage.local.get(['sandboxHosts'], (res) => {
-    const host = location.hostname;
+    const host = location.hostname.replace(/^www\./, '');
     const list = Array.isArray(res.sandboxHosts) ? res.sandboxHosts : [];
     if (!list.includes(host)) return;
 
@@ -18,7 +18,7 @@
 
     lockInputs();
     const obs = new MutationObserver(lockInputs);
-    obs.observe(document.documentElement, { childList: true, subtree: true });
+    obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['type', 'name', 'autocomplete'] });
 
     const renderBar = () => {
       if (document.getElementById('ucp-sandbox-host')) return;

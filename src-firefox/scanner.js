@@ -13,7 +13,7 @@ const MAIL_SELECTORS = [
   'div[class]:has([data-bem]):has([data-mnemo]):has(canvas):not(:has(input, a[href*="news.mail.ru"], a[href*="e.mail.ru"], a[href*="cloud.mail.ru"]))'
 ];
 
-const HOMOGLYPHS = { 'a':'а','e':'е','o':'о','p':'р','c':'с','y':'у','x':'х','k':'к','m':'м','t':'т','b':'в','h':'н','ĸ':'к' };
+const HOMOGLYPHS = { 'a':'а','e':'е','o':'о','p':'р','c':'с','y':'у','x':'х','k':'к','m':'м','t':'т','b':'в','h':'н','ĸ':'к', 'i':'і', 'j':'ј', 's':'ѕ', 'g':'ɡ' };
 function normalizeText(str) {
   return str.toLowerCase().replace(/[\u200B-\u200D\uFEFF\s\u00A0"']+/g, '').replace(/[aeopcyxkmtbhĸ]/g, ch => HOMOGLYPHS[ch] || ch);
 }

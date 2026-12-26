@@ -65,9 +65,12 @@
     }
     cleanSdamGiaPage();
     window.addEventListener('resize', scheduleClean);
-    if (document.body) {
+    const attachBodyObs = () => {
+      if (!document.body) return;
       const obs = new MutationObserver(scheduleClean);
       obs.observe(document.body, { childList: true, subtree: true });
-    }
+    };
+    if (document.body) attachBodyObs();
+    else document.addEventListener('DOMContentLoaded', attachBodyObs);
   });
 })();

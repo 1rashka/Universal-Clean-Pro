@@ -1,5 +1,5 @@
 html:not(.ucp-disabled) div[class]:has(> div > div > div > div[data-promo-id="right-column-noads"]),
-html:not(.ucp-disabled) div[class]:has(> div > div > div:is([style*="width: 240px"], [style*="width: 250px"], [style*="width: 260px"], [style*="width: 300px"])),
+html:not(.ucp-disabled) div[class]:has(> div > div > div:is([style*="width: 240px"], [style*="width: 250px"], [style*="width: 260px"], [style*="width: 300px"]):has([id*="ad"], [data-ad])),
 html:not(.ucp-disabled) div[class^="sc-"]:has(div.sc-1ymix5g),
 html:not(.ucp-disabled) div[class^="sc-"]:has(div.sc-12ipkfx),
 html:not(.ucp-disabled) div.sc-dfyv1g,

@@ -3,9 +3,9 @@ html:not(.ucp-disabled) :is([id^="yandex_rtb_"], [id^="adfox_"], ins.adsbygoogle
 }
 
 /* Схлопывание пустых ячеек сетки на месте скрытой рекламы на Авито (v7.13.7) */
-html:not(.ucp-disabled) [data-marker="item"]:has([data-marker*="promo"], [data-marker*="ad"], [id^="yandex_rtb_"]),
+html:not(.ucp-disabled) [data-marker="item"]:has([data-marker*="promo"], [data-marker*="adv"], [data-marker^="ad-"], [id^="yandex_rtb_"]),
 html:not(.ucp-disabled) [data-marker="item"]:empty,
-html:not(.ucp-disabled) div[class*="items-item"]:has([id^="yandex_rtb_"], [data-marker*="ad"]),
+html:not(.ucp-disabled) div[class*="items-item"]:has([id^="yandex_rtb_"], [data-marker*="adv"], [data-marker^="ad-"]),
 html:not(.ucp-disabled) div[class*="items-item"]:has(> div[style*="display: none"]:only-child) {
   display: none !important;
 }
