@@ -98,7 +98,7 @@
     if (isSubFrame || bannerShown || !document.body) return;
     bannerShown = true;
 
-    const container = document.createElement('div');
+    const container = document.createElement('div'); container.id = 'ucp-warning-banner';
     const shadow = container.attachShadow({ mode: 'closed' });
 
     const bar = document.createElement('div');

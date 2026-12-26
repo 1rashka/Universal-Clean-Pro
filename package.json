@@ -1,0 +1,9 @@
+{
+  "name": "universal-clean-pro",
+  "version": "7.21.0",
+  "private": true,
+  "description": "Manifest V3 ad blocker, anti-tracker, safe sandbox preview, and local anti-phishing shield.",
+  "scripts": {
+    "test": "node --test tests/extension.test.js"
+  }
+}
