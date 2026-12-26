@@ -75,7 +75,7 @@ function loadFunctions(filePath, fnNames, overrides = {}) {
       },
       declarativeNetRequest: { updateDynamicRules: async () => {}, getDynamicRules: async () => [], onRuleMatchedDebug: { addListener: () => {} } },
       webNavigation: { onCommitted: { addListener: () => {} } },
-      tabs: { onRemoved: { addListener: () => {} }, onUpdated: { addListener: () => {} }, query: () => {} },
+      tabs: { onRemoved: { addListener: () => {} }, onUpdated: { addListener: () => {} }, onActivated: { addListener: () => {} }, get: () => {}, query: () => {} },
       action: { setBadgeText: () => {}, setBadgeBackgroundColor: () => {}, setIcon: () => {} }
     },
     setInterval: () => {}, clearInterval: () => {}, setTimeout: () => {}, clearTimeout: () => {},
