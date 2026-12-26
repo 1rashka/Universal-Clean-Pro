@@ -190,6 +190,18 @@ test('6. Юнит-тест extractBaseInfo, levenshtein и checkSiteSafety (phis
     location: { hostname: 'sberbank.ru.evil-login.xyz', protocol: 'https:', href: 'https://evil-login.xyz' }
   }).checkSiteSafety();
   assert.equal(subPhish.status, 'danger');
+  // R-1: Обычный короткий домен (abc.ru) с формой входа должен быть безопасен, а клон vkk.com — опасен
+  const legitShort = loadFunctions(phPath, ['checkSiteSafety'], {
+    location: { hostname: 'abc.ru', protocol: 'https:', href: 'https://abc.ru' },
+    document: { querySelector: (sel) => sel.includes('password') ? makeDummyEl() : null }
+  }).checkSiteSafety();
+  assert.equal(legitShort.status, 'safe');
+
+  const vkkClone = loadFunctions(phPath, ['checkSiteSafety'], {
+    location: { hostname: 'vkk.com', protocol: 'https:', href: 'https://vkk.com' },
+    document: { querySelector: (sel) => sel.includes('password') ? makeDummyEl() : null }
+  }).checkSiteSafety();
+  assert.equal(vkkClone.status, 'danger');
 });
 
 test('7. Защита от регрессий (Google textarea, sdamgia DOMContentLoaded, имя бэкапа)', () => {

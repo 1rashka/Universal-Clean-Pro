@@ -68,7 +68,7 @@
     // Проверка на сайт-клон по расстоянию Левенштейна и точным сегментам домена
     for (const brand of TRUSTED_BRANDS) {
       const bInfo = extractBaseInfo(brand);
-          if (['vk', 'ok', 'ya'].includes(bInfo.baseName) && baseName !== bInfo.baseName && baseName.length <= 3 && (hasPassword || hasCardInput)) {
+          if (['vk', 'ok', 'ya'].includes(bInfo.baseName) && baseName !== bInfo.baseName && (baseName.startsWith(bInfo.baseName) || baseName.endsWith(bInfo.baseName)) && baseName.length <= 3 && (hasPassword || hasCardInput)) {
       return { status: 'danger', reason: `Возможный клон короткого бренда «${bInfo.baseName}» на странице ввода данных.` };
     }
     if (bInfo.baseName.length >= 5 && baseDomain !== bInfo.baseDomain) {
