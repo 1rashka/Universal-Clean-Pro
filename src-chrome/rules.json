@@ -424,36 +424,6 @@
                       }
     },
     {
-        "id":  27,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  ".m3u8",
-                          "initiatorDomains":  [
-                                                   "mail.ru"
-                                               ]
-                      }
-    },
-    {
-        "id":  28,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  ".ts^",
-                          "initiatorDomains":  [
-                                                   "mail.ru"
-                                               ],
-                          "resourceTypes":  [
-                                                "media",
-                                                "xmlhttprequest"
-                                            ]
-                      }
-    },
-    {
         "id":  29,
         "priority":  1,
         "action":  {
@@ -677,6 +647,116 @@
                           "excludedResourceTypes":  [
                                                         "script"
                                                     ]
+                      }
+    },
+    {
+        "id":  60,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||videonow.ru^"
+                      }
+    },
+    {
+        "id":  61,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||buzzoola.com^"
+                      }
+    },
+    {
+        "id":  62,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||betweenx.com^"
+                      }
+    },
+    {
+        "id":  63,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||plazma.tv^"
+                      }
+    },
+    {
+        "id":  64,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||nativeroll.tv^"
+                      }
+    },
+    {
+        "id":  65,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||viqeo.tv^"
+                      }
+    },
+    {
+        "id":  66,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||seedr.ru^"
+                      }
+    },
+    {
+        "id":  67,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||moevideo.net^"
+                      }
+    },
+    {
+        "id":  68,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||moe.video^"
+                      }
+    },
+    {
+        "id":  69,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||moevideo.com^"
+                      }
+    },
+    {
+        "id":  70,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||moevideo.club^"
                       }
     }
 ]

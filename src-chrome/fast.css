@@ -1,3 +1,55 @@
 html:not(.ucp-disabled) :is([id^="yandex_rtb_"], [id^="adfox_"], ins.adsbygoogle, iframe[src*="an.yandex.ru"], iframe[src*="yandex.ru/ads"], iframe[src*="doubleclick.net"], iframe[src*="googlesyndication"], iframe[src*="adfox"], #ads_left, .ads_left, div[class^="adv-"], div[class*="avito-ads-container"], [data-marker="adv-badge-tag"], [data-element*="outclickBanner"]) {
   display: none !important;
 }
+
+/* Схлопывание пустых ячеек сетки на месте скрытой рекламы на Авито (v7.13.7) */
+html:not(.ucp-disabled) [data-marker="item"]:has([data-marker*="promo"], [data-marker*="ad"], [id^="yandex_rtb_"]),
+html:not(.ucp-disabled) [data-marker="item"]:empty,
+html:not(.ucp-disabled) div[class*="items-item"]:has([id^="yandex_rtb_"], [data-marker*="ad"]),
+html:not(.ucp-disabled) div[class*="items-item"]:has(> div[style*="display: none"]:only-child) {
+  display: none !important;
+}
+
+/* Схлопывание пустых рекламных слотов и in-read видеоплееров на новостных сайтах (v7.14.0) */
+html:not(.ucp-disabled) [id*="moevideo"],
+html:not(.ucp-disabled) [class*="moevideo"],
+html:not(.ucp-disabled) [id*="nativeroll"],
+html:not(.ucp-disabled) [class*="nativeroll"],
+html:not(.ucp-disabled) [id*="viqeo"],
+html:not(.ucp-disabled) [class*="viqeo"],
+html:not(.ucp-disabled) [id*="seedr"],
+html:not(.ucp-disabled) [id*="inread"],
+html:not(.ucp-disabled) [class*="inread"],
+html:not(.ucp-disabled) div[id^="adfox_"]:empty,
+html:not(.ucp-disabled) div[id^="yandex_rtb_"]:empty,
+html:not(.ucp-disabled) div:has(> div[id^="yandex_rtb_"][style*="display: none"]:only-child),
+html:not(.ucp-disabled) div:has(> div[id^="adfox_"][style*="display: none"]:only-child),
+html:not(.ucp-disabled) div:has(> ins.adsbygoogle[style*="display: none"]:only-child) {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Блокировка контейнера MoeVideo #instreamroll (v7.14.2) */
+html:not(.ucp-disabled) #instreamroll,
+html:not(.ucp-disabled) [id^="instreamroll"],
+html:not(.ucp-disabled) center:has(> #instreamroll) {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Блокировка рекламных контейнеров Adfinity (v7.14.4) */
+html:not(.ucp-disabled) [class*="adfinity"],
+html:not(.ucp-disabled) [id*="adfinity"],
+html:not(.ucp-disabled) [data-adfinity-debug-info],
+html:not(.ucp-disabled) center:has(> [class*="adfinity"]) {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}

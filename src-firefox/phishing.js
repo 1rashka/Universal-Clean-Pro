@@ -9,7 +9,7 @@
     'yandex.ru', 'ya.ru', 'yandex.net', 'yastatic.net', 'yandexcloud.net', 'yandex.com', 'yandex.by', 'yandex.kz', 'passport.yandex.ru', 'dzen.ru', 'kinopoisk.ru',
     'avito.ru', 'ozon.ru', 'wildberries.ru', 'wb.ru', 'market.yandex.ru', 'megamarket.ru',
     'drom.ru', 'auto.ru', 'cian.ru', 'hh.ru', 'telegram.org', 'web.telegram.org',
-    'whatsapp.com', 'google.com', 'youtube.com', 'github.com', 'github.io', 'qwen.ai', 'deepseek.com', 'claude.ai', 'anthropic.com', 'openai.com', 'chatgpt.com', 'grok.com', 'x.ai', 'apple.com', 'microsoft.com', 'steampowered.com'
+    'whatsapp.com', 'google.com', 'youtube.com', 'github.com', '1rashka.github.io' /* официальный домен проекта */, 'qwen.ai', 'deepseek.com', 'claude.ai', 'anthropic.com', 'openai.com', 'chatgpt.com', 'grok.com', 'x.ai', 'apple.com', 'microsoft.com', 'steampowered.com'
   ];
 
   const MULTI_TLDS = ['co.uk', 'org.uk', 'gov.uk', 'com.ru', 'net.ru', 'org.ru', 'gov.ru', 'msk.ru', 'spb.ru', 'com.ua', 'com.kz', 'com.by', 'com.tr'];
@@ -70,12 +70,14 @@
     for (const brand of TRUSTED_BRANDS) {
       const bInfo = extractBaseInfo(brand);
       if (bInfo.baseName.length >= 5 && baseDomain !== bInfo.baseDomain) {
-        const dist = levenshtein(baseName, bInfo.baseName);
+        const maxAllowedDist = bInfo.baseName.length >= 6 ? 2 : 1;
+      if (Math.abs(baseName.length - bInfo.baseName.length) > maxAllowedDist) continue;
+      const dist = levenshtein(baseName, bInfo.baseName);
         const maxDist = bInfo.baseName.length >= 6 ? 2 : 1; if (dist > 0 && dist <= maxDist) {
           return { status: 'danger', reason: `Возможный сайт-клон! Очень похож на официальный ${bInfo.baseDomain}` };
         }
         const usesBrandSegment = hostLabels.some(seg => seg === bInfo.baseName || seg.startsWith(bInfo.baseName + '-') || seg.endsWith('-' + bInfo.baseName));
-        if (usesBrandSegment) {
+        if (usesBrandSegment && !(bInfo.baseName === 'google' && window.top !== window.self)) {
           return { status: 'danger', reason: `Подозрительный домен: использует имя «${bInfo.baseName}» на стороннем сайте` };
         }
       }
@@ -132,7 +134,7 @@
       chrome.storage.local.get(['trustedSites'], (res) => {
         const list = Array.isArray(res.trustedSites) ? res.trustedSites : new Array();
         if (!list.includes(host)) list.push(host); if (list.length > 500) list.splice(0, list.length - 500);
-        chrome.storage.local.set({ trustedSites: list }, () => container.remove());
+        if (guardObs) { guardObs.disconnect(); guardObs = null; } bannerShown = false; chrome.storage.local.set({ trustedSites: list }, () => container.remove());
       });
     });
 
@@ -186,6 +188,7 @@
     });
   }
 
+  globalThis.__ucpTriggerWarning = (reason) => showWarningBanner({ status: 'danger', reason }, host);
   runSecurityAudit();
 
   // Повторная проверка, если форма ввода пароля или карты подгрузилась динамически после открытия страницы
@@ -197,5 +200,27 @@
   });
   if (document.body) {
     formObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['type', 'autocomplete', 'name'] });
+  }
+})();
+
+// Изолированная per-tab защита от скрытых междоменных редиректов (v7.17.1)
+(function() {
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    try {
+      const targetUrl = new URL(a.getAttribute('href'), location.href);
+      if (targetUrl.protocol.startsWith('http') && chrome.runtime && chrome.runtime.id) {
+        chrome.runtime.sendMessage({ type: 'UCP_SET_CLICK_EXPECTATION', expectedHost: targetUrl.hostname.replace(/^www\./, ''), fromHost: location.hostname.replace(/^www\./, '') }).catch(() => {});
+      }
+    } catch (err) {}
+  }, true);
+  if (window.top === window.self && chrome.runtime && chrome.runtime.id) {
+    chrome.runtime.sendMessage({ type: 'UCP_CHECK_REDIRECT', currentHost: location.hostname.replace(/^www\./, '') }, (resp) => {
+      if (chrome.runtime.lastError || !resp || !resp.hijacked) return;
+      if (typeof globalThis.__ucpTriggerWarning === 'function') {
+        globalThis.__ucpTriggerWarning(`Скрытый редирект! Ссылка обещала переход на «${resp.expectedHost}», но перенаправила вас на «${resp.currentHost}».`);
+      }
+    });
   }
 })();

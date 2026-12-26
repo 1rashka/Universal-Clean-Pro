@@ -198,12 +198,12 @@ btnStd.onclick = () => chrome.storage.local.set({ mailRecs: 'standard' }, () => 
 btnMin.onclick = () => chrome.storage.local.set({ mailRecs: 'minimal' }, () => { if (currentTabId) chrome.tabs.reload(currentTabId); window.close(); });
 
 exportBtn.onclick = () => {
-  chrome.storage.local.get(['whitelist', 'trustedSites', 'customBlocks', 'mailRecs'], (data) => {
+  chrome.storage.local.get(['whitelist', 'trustedSites', 'customBlocks', 'mailRecs', 'sandboxHosts'], (data) => {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'ucp-backup-v7.13.6.json';
+    a.download = "ucp-backup-v + chrome.runtime.getManifest().version + .json";
     a.click();
     URL.revokeObjectURL(url);
   });
@@ -223,7 +223,8 @@ importFile.onchange = (e) => {
       if (Array.isArray(raw.whitelist)) {
         cleanPayload.whitelist = Array.from(new Set(raw.whitelist.map(parseValidDomain).filter(Boolean))).slice(0, 500);
       }
-      if (Array.isArray(raw.trustedSites)) {
+      if (Array.isArray(raw.sandboxHosts)) { cleanPayload.sandboxHosts = Array.from(new Set(raw.sandboxHosts.map(parseValidDomain).filter(Boolean))).slice(0, 100); }
+        if (Array.isArray(raw.trustedSites)) {
         cleanPayload.trustedSites = Array.from(new Set(raw.trustedSites.map(parseValidDomain).filter(Boolean))).slice(0, 500);
       }
       if (raw.mailRecs === 'standard' || raw.mailRecs === 'minimal') {
@@ -251,3 +252,30 @@ importFile.onchange = (e) => {
   };
   reader.readAsText(file);
 };
+
+// Кнопка Безопасного предпросмотра в меню (v7.16.3)
+(function() {
+  const sBtn = document.getElementById('sandboxBtn');
+  if (!sBtn) return;
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    const tab = tabs && tabs[0];
+    if (!tab || !tab.url || !tab.url.startsWith('http')) { sBtn.style.display = 'none'; return; }
+    const host = new URL(tab.url).hostname;
+    chrome.storage.local.get(['sandboxHosts'], (res) => {
+      const list = Array.isArray(res.sandboxHosts) ? res.sandboxHosts : [];
+      const active = list.includes(host);
+      if (active) {
+        sBtn.textContent = 'Выйти из безопасного предпросмотра';
+        sBtn.style.background = '#1d4ed8';
+        sBtn.style.color = '#ffffff';
+      }
+      sBtn.onclick = () => {
+        const next = active ? list.filter(h => h !== host) : [...new Set([...list, host])];
+        chrome.storage.local.set({ sandboxHosts: next }, () => {
+          chrome.tabs.reload(tab.id);
+          window.close();
+        });
+      };
+    });
+  });
+})();

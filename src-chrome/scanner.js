@@ -47,7 +47,27 @@ function findAdContainer(el) {
 
 const hiddenSet = new WeakSet();
 let hiddenCount = 0;
+function isInfoAboutAdsLink(el) {
+  if (!el) return false;
+  if (el.querySelector && el.querySelector('iframe, video, ins.adsbygoogle, [id^="yandex_rtb_"], [id^="adfox_"]')) return false;
+  const tag = (el.tagName || '').toUpperCase();
+  if (tag === 'TD' || tag === 'TR' || tag === 'TH' || tag === 'TBODY' || tag === 'TABLE') return true;
+  const hasMedia = el.querySelector && el.querySelector('img, svg, canvas, object, embed');
+  const links = [];
+  if (el.matches && el.matches('a[href]')) links.push(el);
+  if (el.querySelectorAll) links.push(...el.querySelectorAll('a[href]'));
+  if (links.length === 0 && !hasMedia) return true;
+  return links.length > 0 && !hasMedia && links.every((a) => {
+    const href = a.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return true;
+    try {
+      const u = new URL(href, location.href);
+      return !/erid=|yclid=|gclid=|utm_medium=cpc|utm_campaign=|an\.yandex|direct\.yandex|adfox|doubleclick|adsystem/i.test(u.href);
+    } catch (e) { return true; }
+  });
+}
 function hideEl(el) {
+  if (isInfoAboutAdsLink(el)) return;
   if (el && !hiddenSet.has(el) && isSafeToHide(el)) {
     el.style.setProperty("display", "none", "important");
     hiddenSet.add(el);
@@ -142,7 +162,7 @@ function watchVideoAds() {
 }
 
 function hideSvelteMailWidgets() {
-  if (!isMailRu || isDisabled) return;
+  if (!isMailRu || isDisabled || !document.documentElement.classList.contains('ucp-hide-recs')) return;
   document.querySelectorAll('.widgets-wrapper, .info-widgets, [class*="widgets-wrapper"], [class*="info-widgets"]').forEach((el) => {
     if (el && el !== document.body && el !== document.documentElement) {
       el.style.setProperty('display', 'none', 'important');
@@ -186,7 +206,56 @@ function hideMailRuZenIframe() {
     }
   });
 }
+function killInReadVideoAds() {
+  if (isDisabled || isSdamGia) return;
+  document.querySelectorAll('video').forEach((v) => {
+    let box = v.parentElement;
+    for (let i = 0; i < 6 && box && box !== document.body; i++) {
+      if (box.querySelector('main, article, form, input, table, h1, h2')) break;
+      const txt = (box.innerText || '').trim();
+      const rect = box.getBoundingClientRect();
+      if (rect.height > 120 && rect.height < 550 && /(^|\s)реклама(\s|$)/i.test(txt)) {
+        hideEl(box);
+        break;
+      }
+      box = box.parentElement;
+    }
+  });
+}
+function collapseEmptyAdWrappers() {
+  if (isDisabled || isSdamGia) return;
+  document.querySelectorAll('div, center, tr').forEach((box) => {
+    if (hiddenSet.has(box) || box === document.body || box === document.documentElement) return;
+    if (box.querySelector('a, img, input, form, table, h1, h2, h3, p, ul, ol, video, canvas')) return;
+    const rect = box.getBoundingClientRect();
+    if (rect.width >= 200 && rect.height >= 90 && rect.height <= 450) {
+      const text = (box.innerText || '').trim();
+      const hasHiddenChild = box.querySelector('[style*="display: none"], [id^="yandex_rtb_"], [id^="adfox_"], ins.adsbygoogle, iframe, #instreamroll');
+      const hasFixedHeight = box.style.height || box.style.minHeight || box.getAttribute('height');
+      if (text.length === 0 && (hasHiddenChild || hasFixedHeight)) {
+        hideEl(box);
+      }
+    }
+  });
+}
+
+function collapseEmptyAvitoCells() {
+  if (!isAvito || isDisabled) return;
+  document.querySelectorAll('[data-marker="item"], [class*="items-item-"], [class*="iva-item-root"]').forEach((cell) => {
+    if (hiddenSet.has(cell)) return;
+    const hasVisibleLink = Array.from(cell.querySelectorAll('a[href]')).some(a => getComputedStyle(a).display !== 'none' && a.offsetHeight > 0);
+    const hasAdBadge = /реклама|промо/i.test(cell.innerText || '') && cell.innerText.length < 120;
+    if (!hasVisibleLink || hasAdBadge) {
+      cell.style.setProperty('display', 'none', 'important');
+      hiddenSet.add(cell);
+    }
+  });
+}
 function scanPage() {
+  if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.id) return;
+  collapseEmptyAvitoCells();
+  collapseEmptyAdWrappers();
+  killInReadVideoAds();
   if (isSdamGia) return;
   hideMailRuZenIframe();
   nukeMailRuZenTabsAndFeed();

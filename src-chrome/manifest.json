@@ -1,7 +1,7 @@
 {
     "manifest_version":  3,
     "name":  "Universal Clean Pro",
-    "version":  "7.13.6",
+    "version":  "7.18.1",
     "description":  "Блокировщик рекламы, трекеров и локальная защита от фишинга и сайтов-клонов",
     "icons":  {
                   "128":  "icon128.png"
@@ -82,6 +82,16 @@
                                 "js":  [
                                            "anti-adblock.js",
                                            "sdamgia-clean.js"
+                                       ],
+                                "run_at":  "document_start"
+                            },
+                            {
+                                "matches":  [
+                                                "http://*/*",
+                                                "https://*/*"
+                                            ],
+                                "js":  [
+                                           "sandbox.js"
                                        ],
                                 "run_at":  "document_start"
                             }

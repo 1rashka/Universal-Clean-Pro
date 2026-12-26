@@ -67,17 +67,17 @@ html.ucp-hide-recs:not(.ucp-disabled) main [class*="info-widgets"] {
 }
 
 /* Прямое скрытие Svelte-ленты рекомендаций Mail.ru (v7.12.7) */
-html:not(.ucp-disabled) .widgets-wrapper,
-html:not(.ucp-disabled) .info-widgets,
-html:not(.ucp-disabled) [class*="widgets-wrapper"],
-html:not(.ucp-disabled) [class*="info-widgets"] {
+html.ucp-hide-recs:not(.ucp-disabled) .widgets-wrapper,
+html.ucp-hide-recs:not(.ucp-disabled) .info-widgets,
+html.ucp-hide-recs:not(.ucp-disabled) [class*="widgets-wrapper"],
+html.ucp-hide-recs:not(.ucp-disabled) [class*="info-widgets"] {
   display: none !important;
 }
 
 /* Перебиваем Svelte display: flex на новой главной Mail.ru (v7.12.8) */
-html:not(.ucp-disabled) body main .widgets-wrapper,
-html:not(.ucp-disabled) body main .info-widgets,
-html:not(.ucp-disabled) body main [class*="widgets-wrapper"],
-html:not(.ucp-disabled) body main [class*="info-widgets"] {
+html.ucp-hide-recs:not(.ucp-disabled) body main .widgets-wrapper,
+html.ucp-hide-recs:not(.ucp-disabled) body main .info-widgets,
+html.ucp-hide-recs:not(.ucp-disabled) body main [class*="widgets-wrapper"],
+html.ucp-hide-recs:not(.ucp-disabled) body main [class*="info-widgets"] {
   display: none !important;
 }
