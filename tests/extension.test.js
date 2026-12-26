@@ -73,7 +73,8 @@ function loadFunctions(filePath, fnNames, overrides = {}) {
         session: { get: (_, cb) => cb && cb({}), set: (_, cb) => cb && cb() },
         onChanged: { addListener: () => {} }
       },
-      declarativeNetRequest: { updateDynamicRules: async () => {}, getDynamicRules: async () => [] },
+      declarativeNetRequest: { updateDynamicRules: async () => {}, getDynamicRules: async () => [], onRuleMatchedDebug: { addListener: () => {} } },
+      webNavigation: { onCommitted: { addListener: () => {} } },
       tabs: { onRemoved: { addListener: () => {} }, onUpdated: { addListener: () => {} }, query: () => {} },
       action: { setBadgeText: () => {}, setBadgeBackgroundColor: () => {}, setIcon: () => {} }
     },
