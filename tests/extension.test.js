@@ -160,8 +160,8 @@ test('4. Юнит-тест sanitizeDomainList и matchDomain (background.js)', (
   assert.deepEqual(cleaned.sort(), ['example.com', 'sub.site.ru'].sort());
 
   assert.equal(matchDomain('mail.ru', 'mail.ru'), true);
-  assert.equal(matchDomain('news.mail.ru', 'mail.ru'), true);
-  assert.equal(matchDomain('evilmail.ru', 'mail.ru'), false);
+  assert.equal(matchDomain('mail.ru', 'news.mail.ru'), true);
+  assert.equal(matchDomain('mail.ru', 'evilmail.ru'), false);
 });
 
 test('5. Юнит-тест parseValidDomain (popup.js)', () => {
