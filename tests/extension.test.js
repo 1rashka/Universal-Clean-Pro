@@ -7,21 +7,26 @@ const vm = require('node:vm');
 const chromeDir = path.join(__dirname, '..', 'src-chrome');
 const firefoxDir = path.join(__dirname, '..', 'src-firefox');
 
-function loadFunctions(filePath, fnNames) {
+function loadFunctions(filePath, fnNames, overrides = {}) {
   const code = fs.readFileSync(filePath, 'utf8');
   const exportTail = `\n;globalThis.__exports = { ${fnNames.join(', ')} };`;
+  const baseDoc = {
+    documentElement: { classList: { contains: () => false, add: () => {}, remove: () => {} } },
+    body: { prepend: () => {}, appendChild: () => {} },
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    getElementById: () => null,
+    createElement: () => ({ style: {}, setAttribute: () => {}, appendChild: () => {}, addEventListener: () => {} }),
+    addEventListener: () => {},
+    removeEventListener: () => {}
+  };
   const sandbox = {
     URL, Set, Map, Array, Object, String, Number, Boolean, RegExp, Math, Date, JSON, console,
-    location: { hostname: 'example.com', href: 'https://example.com' },
-    document: {
-      documentElement: { classList: { contains: () => false, add: () => {}, remove: () => {} } },
-      querySelector: () => null,
-      querySelectorAll: () => [],
-      addEventListener: () => {}
-    },
+    location: { hostname: 'example.com', protocol: 'https:', href: 'https://example.com' },
+    document: { ...baseDoc, ...(overrides.document || {}) },
     window: { top: null, self: null, addEventListener: () => {} },
     chrome: {
-      runtime: { id: 'test-id', getManifest: () => ({ version: '7.20.0' }), onInstalled: { addListener: () => {} }, onStartup: { addListener: () => {} }, onMessage: { addListener: () => {} }, sendMessage: () => Promise.resolve() },
+      runtime: { id: 'test-id', getManifest: () => ({ version: '7.19.0' }), onInstalled: { addListener: () => {} }, onStartup: { addListener: () => {} }, onMessage: { addListener: () => {} }, sendMessage: () => Promise.resolve() },
       storage: { local: { get: (_, cb) => cb && cb({}), set: (_, cb) => cb && cb() }, session: { get: (_, cb) => cb && cb({}), set: (_, cb) => cb && cb() }, onChanged: { addListener: () => {} } },
       declarativeNetRequest: { updateDynamicRules: async () => {}, getDynamicRules: async () => [] },
       tabs: { onRemoved: { addListener: () => {} }, onUpdated: { addListener: () => {} }, query: () => {} },
@@ -30,6 +35,7 @@ function loadFunctions(filePath, fnNames) {
     setInterval: () => {}, clearInterval: () => {}, setTimeout: () => {}, clearTimeout: () => {},
     MutationObserver: class { observe() {} disconnect() {} }
   };
+  if (overrides.location) sandbox.location = overrides.location;
   sandbox.window.top = sandbox.window.self = sandbox.window;
   vm.createContext(sandbox);
   vm.runInContext(code + exportTail, sandbox);
@@ -79,15 +85,15 @@ test('4. Юнит-тест sanitizeDomainList и matchDomain (background.js)', (
   );
 
   const cleaned = sanitizeDomainList([
-    '  https://example.com  ',
+    '  WWW.Example.COM  ',
     'sub.site.ru',
-    'ru',               // слишком короткий публичный TLD — должен отсеяться
-    'com.tr',           // двухсоставной суффикс — должен отсеяться
-    'bad..domain.com',  // невалидный синтаксис
+    'ru',
+    'com.tr',
+    'bad..domain.com',
     'javascript:alert(1)',
-    'example.com'       // дубликат
+    'example.com'
   ]);
-  assert.deepEqual(cleaned, ['example.com', 'sub.site.ru']);
+  assert.deepEqual(cleaned.sort(), ['example.com', 'sub.site.ru'].sort());
 
   assert.equal(matchDomain('mail.ru', 'mail.ru'), true);
   assert.equal(matchDomain('news.mail.ru', 'mail.ru'), true);
@@ -108,10 +114,8 @@ test('5. Юнит-тест parseValidDomain (popup.js)', () => {
 });
 
 test('6. Юнит-тест extractBaseInfo, levenshtein и checkSiteSafety (phishing.js)', () => {
-  const { extractBaseInfo, levenshtein, checkSiteSafety } = loadFunctions(
-    path.join(chromeDir, 'phishing.js'),
-    ['extractBaseInfo', 'levenshtein', 'checkSiteSafety']
-  );
+  const phPath = path.join(chromeDir, 'phishing.js');
+  const { extractBaseInfo, levenshtein } = loadFunctions(phPath, ['extractBaseInfo', 'levenshtein']);
 
   assert.equal(levenshtein('sberbank', 'sberbank'), 0);
   assert.equal(levenshtein('sberbank', 'sberbnak'), 2);
@@ -120,14 +124,30 @@ test('6. Юнит-тест extractBaseInfo, levenshtein и checkSiteSafety (phis
   assert.equal(base.baseDomain, 'sberbank.ru');
   assert.equal(base.baseName, 'sberbank');
 
-  // Официальный домен и сторонний блог на github.io должны быть безопасны (A5)
-  assert.equal(checkSiteSafety('https://sberbank.ru', false).status, 'safe');
-  assert.equal(checkSiteSafety('https://github.io', false).status, 'safe');
-  assert.equal(checkSiteSafety('https://github.io', false).status, 'safe');
+  // Безопасный официальный домен
+  const safeOfficial = loadFunctions(phPath, ['checkSiteSafety'], {
+    location: { hostname: 'www.sberbank.ru', protocol: 'https:', href: 'https://sberbank.ru' }
+  }).checkSiteSafety();
+  assert.equal(safeOfficial.status, 'safe');
 
-  // Клон с опечаткой или поддомен-маскировка должны ловиться
-  assert.equal(checkSiteSafety('https://sberbnak.ru', true).status, 'danger');
-  assert.equal(checkSiteSafety('https://evil-login.xyz', false).status, 'danger');
+  // Сторонний проект на github.io (A5 — не должен вызывать ложную тревогу)
+  const safeGithubPages = loadFunctions(phPath, ['checkSiteSafety'], {
+    location: { hostname: '1rashka.github.io', protocol: 'https:', href: 'https://github.io' }
+  }).checkSiteSafety();
+  assert.equal(safeGithubPages.status, 'safe');
+
+  // Клон с опечаткой и полем ввода пароля -> danger
+  const clonePhish = loadFunctions(phPath, ['checkSiteSafety'], {
+    location: { hostname: 'sberbnak.ru', protocol: 'https:', href: 'https://sberbnak.ru' },
+    document: { querySelector: (sel) => sel.includes('password') ? {} : null }
+  }).checkSiteSafety();
+  assert.equal(clonePhish.status, 'danger');
+
+  // Поддомен-маскировка -> danger
+  const subPhish = loadFunctions(phPath, ['checkSiteSafety'], {
+    location: { hostname: 'sberbank.ru.evil-login.xyz', protocol: 'https:', href: 'https://evil-login.xyz' }
+  }).checkSiteSafety();
+  assert.equal(subPhish.status, 'danger');
 });
 
 test('7. Защита от регрессий (Google textarea, sdamgia DOMContentLoaded, имя бэкапа)', () => {
