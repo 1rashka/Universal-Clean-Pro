@@ -1,6 +1,6 @@
 <p align="center"><img src="logo.png" width="140" alt="Universal Clean Pro Logo"></p>
 
-# 🛡️ Universal Clean Pro (v7.20.1)
+# 🛡️ Universal Clean Pro (v7.21.1)
 
 Лёгкий, быстрый и полностью автономный блокировщик рекламы, трекеров и локальный модуль защиты от фишинга и сайтов-клонов для **Chrome / Chromium** и **Firefox / Android** (Manifest V3).
 
@@ -39,13 +39,13 @@
 * **Прямое скачивание архивов:** раздел [Releases](https://github.com/1rashka/Universal-Clean-Pro/releases/latest)
 
 ### Установка на ПК (Chrome, Яндекс Браузер, Edge, Opera, Brave)
-1. Скачайте `Universal-Clean-Pro-v7.20.1-Chrome-Release.zip` и распакуйте в постоянную папку.
+1. Скачайте `Universal-Clean-Pro-v7.21.1-Chrome-Release.zip` и распакуйте в постоянную папку.
 2. Откройте `chrome://extensions` (или `browser://extensions` / `edge://extensions`).
 3. Включите **«Режим разработчика»** (в правом верхнем углу).
 4. Нажмите **«Загрузить распакованное расширение»** и выберите распакованную папку.
 
 ### Установка на Firefox (ПК и Android)
-1. Скачайте `Universal-Clean-Pro-v7.20.1-Firefox-Android-Release.zip`.
+1. Скачайте `Universal-Clean-Pro-v7.21.1-Firefox-Android-Release.zip`.
 2. Установите через каталог дополнений Firefox (AMO) или через `about:debugging` → «Этот Firefox» → «Загрузить временное дополнение».
 
 ---

@@ -92,6 +92,7 @@ test('1. Manifest V3 и все файлы из него существуют', (
   for (const dir of [chromeDir, firefoxDir]) {
     const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
     assert.equal(manifest.manifest_version, 3);
+    assert.ok(manifest.action && manifest.action.default_popup === 'popup.html', 'Отсутствует action.default_popup');
     for (const cs of manifest.content_scripts) {
       for (const f of [...(cs.js || []), ...(cs.css || [])]) {
         assert.ok(fs.existsSync(path.join(dir, f)), `Не найден файл ${f}`);

@@ -1,6 +1,6 @@
 {
   "name": "universal-clean-pro",
-  "version": "7.21.0",
+  "version": "7.21.1",
   "private": true,
   "description": "Manifest V3 ad blocker, anti-tracker, safe sandbox preview, and local anti-phishing shield.",
   "scripts": {
