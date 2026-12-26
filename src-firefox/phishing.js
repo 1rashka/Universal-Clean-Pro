@@ -39,6 +39,7 @@
   }
 
   function checkSiteSafety() {
+    if (location.hostname.toLowerCase() === '1rashka.github.io') return { status: 'safe' };
     const rawHost = location.hostname.toLowerCase().replace(/^www\./, '');
     if (!rawHost || rawHost === 'localhost' || /^127\.|^192\.168\.|^10\./.test(rawHost)) {
       return { status: 'safe', reason: 'Локальный адрес' };
