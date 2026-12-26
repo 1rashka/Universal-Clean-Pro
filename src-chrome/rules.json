@@ -738,5 +738,105 @@
         "condition":  {
                           "urlFilter":  "||moevideo.club^"
                       }
+    },
+    {
+        "priority":  10,
+        "condition":  {
+                          "resourceTypes":  [
+                                                "script",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "image",
+                                                "other"
+                                            ],
+                          "initiatorDomains":  [
+                                                   "mail.ru"
+                                               ],
+                          "urlFilter":  "||ad.mail.ru^"
+                      },
+        "id":  80,
+        "action":  {
+                       "type":  "block"
+                   }
+    },
+    {
+        "priority":  10,
+        "condition":  {
+                          "resourceTypes":  [
+                                                "script",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "image",
+                                                "other"
+                                            ],
+                          "initiatorDomains":  [
+                                                   "mail.ru"
+                                               ],
+                          "urlFilter":  "||rs.mail.ru^"
+                      },
+        "id":  81,
+        "action":  {
+                       "type":  "block"
+                   }
+    },
+    {
+        "priority":  10,
+        "condition":  {
+                          "resourceTypes":  [
+                                                "script",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "image",
+                                                "ping",
+                                                "other"
+                                            ],
+                          "initiatorDomains":  [
+                                                   "mail.ru"
+                                               ],
+                          "urlFilter":  "||trk.mail.ru^"
+                      },
+        "id":  82,
+        "action":  {
+                       "type":  "block"
+                   }
+    },
+    {
+        "priority":  10,
+        "condition":  {
+                          "resourceTypes":  [
+                                                "script",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "image",
+                                                "other"
+                                            ],
+                          "initiatorDomains":  [
+                                                   "mail.ru"
+                                               ],
+                          "urlFilter":  "||https://my.com^"
+                      },
+        "id":  83,
+        "action":  {
+                       "type":  "block"
+                   }
+    },
+    {
+        "priority":  10,
+        "condition":  {
+                          "resourceTypes":  [
+                                                "script",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "image"
+                                            ],
+                          "initiatorDomains":  [
+                                                   "mail.ru"
+                                               ],
+                          "urlFilter":  "||relap.io^"
+                      },
+        "id":  84,
+        "action":  {
+                       "type":  "block"
+                   }
     }
 ]
