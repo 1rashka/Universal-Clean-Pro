@@ -17,7 +17,7 @@ html.ucp-hide-recs:not(.ucp-disabled) :is(#smartmedia-lenta, .smartmedia-lenta, 
 html.ucp-hide-recs:not(.ucp-disabled) div.feed__content:has(#pulse-lenta-root),
 html.ucp-hide-recs:not(.ucp-disabled) div[class]:has(a[href*="dzen.ru"]):not(:has(input, nav, a[href*="news.mail.ru"])) { display: none !important; }
 
-/* Скрытие обновлённой ленты Дзен на Mail.ru (v7.11.2) */
+/* Скрытие обновлённой ленты Дзен на Mail.ru (v7.23.0) */
 html.ucp-hide-recs:not(.ucp-disabled) [data-testid*="zen"],
 html.ucp-hide-recs:not(.ucp-disabled) [id*="zen"],
 html.ucp-hide-recs:not(.ucp-disabled) [class*="zen-feed"],
@@ -27,7 +27,7 @@ html.ucp-hide-recs:not(.ucp-disabled) div[class]:has(> div a[href*="dzen.ru"]):n
   display: none !important;
 }
 
-/* Точное скрытие ленты Дзен на новой морде Mail.ru (v7.11.3) */
+/* Точное скрытие ленты Дзен на новой морде Mail.ru (v7.23.0) */
 html.ucp-hide-recs:not(.ucp-disabled) [class*="mailru-morda-desktop--feed-mailru"],
 html.ucp-hide-recs:not(.ucp-disabled) [class*="mailru-morda-desktop--feed__"],
 html.ucp-hide-recs:not(.ucp-disabled) [id^="zen-row-"],
@@ -37,7 +37,7 @@ html.ucp-hide-recs:not(.ucp-disabled) div:has(> [class*="mailru-morda-desktop--f
   display: none !important;
 }
 
-/* Скрытие iframe и Shadow-контейнеров Дзена на Mail.ru (v7.11.4) */
+/* Скрытие iframe и Shadow-контейнеров Дзена на Mail.ru (v7.23.0) */
 html.ucp-hide-recs:not(.ucp-disabled) iframe[src*="dzen.ru"],
 html.ucp-hide-recs:not(.ucp-disabled) iframe[src*="zen"],
 html.ucp-hide-recs:not(.ucp-disabled) [class*="feed-mailru"],
@@ -45,7 +45,7 @@ html.ucp-hide-recs:not(.ucp-disabled) [class*="morda-desktop--feed"] {
   display: none !important;
 }
 
-/* Максимальный приоритет скрытия ленты Дзен на новой морде Mail.ru (v7.12.3) */
+/* Максимальный приоритет скрытия ленты Дзен на новой морде Mail.ru (v7.23.0) */
 html.ucp-hide-recs:not(.ucp-disabled) body [class*="mailru-morda-desktop--feed"],
 html.ucp-hide-recs:not(.ucp-disabled) body [class*="feed-mailru"],
 html.ucp-hide-recs:not(.ucp-disabled) body [id^="zen-row-"],
@@ -58,7 +58,7 @@ html.ucp-hide-recs:not(.ucp-disabled) body div:has(> [class*="mailru-morda-deskt
   overflow: hidden !important;
 }
 
-/* Точное скрытие Svelte-ленты рекомендаций (Дзен/Новости) на Mail.ru (v7.12.5) */
+/* Точное скрытие Svelte-ленты рекомендаций (Дзен/Новости) на Mail.ru (v7.23.0) */
 html.ucp-hide-recs:not(.ucp-disabled) main .widgets-wrapper,
 html.ucp-hide-recs:not(.ucp-disabled) main .info-widgets,
 html.ucp-hide-recs:not(.ucp-disabled) main [class*="widgets-wrapper"],
@@ -66,7 +66,7 @@ html.ucp-hide-recs:not(.ucp-disabled) main [class*="info-widgets"] {
   display: none !important;
 }
 
-/* Прямое скрытие Svelte-ленты рекомендаций Mail.ru (v7.12.7) */
+/* Прямое скрытие Svelte-ленты рекомендаций Mail.ru (v7.23.0) */
 html.ucp-hide-recs:not(.ucp-disabled) .widgets-wrapper,
 html.ucp-hide-recs:not(.ucp-disabled) .info-widgets,
 html.ucp-hide-recs:not(.ucp-disabled) [class*="widgets-wrapper"],
@@ -74,7 +74,7 @@ html.ucp-hide-recs:not(.ucp-disabled) [class*="info-widgets"] {
   display: none !important;
 }
 
-/* Перебиваем Svelte display: flex на новой главной Mail.ru (v7.12.8) */
+/* Перебиваем Svelte display: flex на новой главной Mail.ru (v7.23.0) */
 html.ucp-hide-recs:not(.ucp-disabled) body main .widgets-wrapper,
 html.ucp-hide-recs:not(.ucp-disabled) body main .info-widgets,
 html.ucp-hide-recs:not(.ucp-disabled) body main [class*="widgets-wrapper"],

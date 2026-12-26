@@ -1,4 +1,4 @@
-// Universal Clean Pro — Isolated Safe Sandbox DNR & Per-Tab Redirect Manager (v7.18.0)
+// Universal Clean Pro — Isolated Safe Sandbox DNR & Per-Tab Redirect Manager (v7.23.0)
 (function() {
   'use strict';
 

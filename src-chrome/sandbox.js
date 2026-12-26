@@ -1,4 +1,4 @@
-// Universal Clean Pro — Isolated Safe Sandbox Content Module (v7.16.1)
+// Universal Clean Pro — Isolated Safe Sandbox Content Module (v7.23.0)
 (function() {
   'use strict';
 

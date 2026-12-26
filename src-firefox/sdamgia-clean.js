@@ -1,4 +1,4 @@
-// Universal Clean Pro — Safe Direct-Banner & Notice Cleaner for sdamgia.ru (v7.13.5)
+// Universal Clean Pro — Safe Direct-Banner & Notice Cleaner for sdamgia.ru (v7.23.0)
 (function() {
   'use strict';
 

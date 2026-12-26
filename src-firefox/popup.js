@@ -251,7 +251,7 @@ importFile.onchange = (e) => {
   reader.readAsText(file);
 };
 
-// Кнопка Безопасного предпросмотра в меню (v7.16.3)
+// Кнопка Безопасного предпросмотра в меню (v7.23.0)
 (function() {
   const sBtn = document.getElementById('sandboxBtn');
   if (!sBtn) return;

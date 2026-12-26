@@ -210,7 +210,7 @@
   }
 })();
 
-// Изолированная per-tab защита от скрытых междоменных редиректов (v7.17.1)
+// Изолированная per-tab защита от скрытых междоменных редиректов (v7.23.0)
 (function() {
   document.addEventListener('click', (e) => {
     const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;

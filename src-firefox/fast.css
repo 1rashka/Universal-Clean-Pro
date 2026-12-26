@@ -2,7 +2,7 @@ html:not(.ucp-disabled) :is([id^="yandex_rtb_"], [id^="adfox_"], ins.adsbygoogle
   display: none !important;
 }
 
-/* Схлопывание пустых ячеек сетки на месте скрытой рекламы на Авито (v7.13.7) */
+/* Схлопывание пустых ячеек сетки на месте скрытой рекламы на Авито (v7.23.0) */
 html:not(.ucp-disabled) [data-marker="item"]:has([data-marker*="promo"], [data-marker*="adv"], [data-marker^="ad-"], [id^="yandex_rtb_"]),
 html:not(.ucp-disabled) [data-marker="item"]:empty,
 html:not(.ucp-disabled) div[class*="items-item"]:has([id^="yandex_rtb_"], [data-marker*="adv"], [data-marker^="ad-"]),
@@ -10,7 +10,7 @@ html:not(.ucp-disabled) div[class*="items-item"]:has(> div[style*="display: none
   display: none !important;
 }
 
-/* Схлопывание пустых рекламных слотов и in-read видеоплееров на новостных сайтах (v7.14.0) */
+/* Схлопывание пустых рекламных слотов и in-read видеоплееров на новостных сайтах (v7.23.0) */
 html:not(.ucp-disabled) [id*="moevideo"],
 html:not(.ucp-disabled) [class*="moevideo"],
 html:not(.ucp-disabled) [id*="nativeroll"],
@@ -32,7 +32,7 @@ html:not(.ucp-disabled) div:has(> ins.adsbygoogle[style*="display: none"]:only-c
   padding: 0 !important;
 }
 
-/* Блокировка контейнера MoeVideo #instreamroll (v7.14.2) */
+/* Блокировка контейнера MoeVideo #instreamroll (v7.23.0) */
 html:not(.ucp-disabled) #instreamroll,
 html:not(.ucp-disabled) [id^="instreamroll"],
 html:not(.ucp-disabled) center:has(> #instreamroll) {
@@ -42,7 +42,7 @@ html:not(.ucp-disabled) center:has(> #instreamroll) {
   padding: 0 !important;
 }
 
-/* Блокировка рекламных контейнеров Adfinity (v7.14.4) */
+/* Блокировка рекламных контейнеров Adfinity (v7.23.0) */
 html:not(.ucp-disabled) [class*="adfinity"],
 html:not(.ucp-disabled) [id*="adfinity"],
 html:not(.ucp-disabled) [data-adfinity-debug-info],
