@@ -21,6 +21,7 @@ function makeDummyEl() {
     setAttribute: () => {},
     getAttribute: () => null,
     appendChild: () => {},
+    attachShadow: () => makeDummyEl(),
     prepend: () => {},
     remove: () => {},
     addEventListener: () => {},

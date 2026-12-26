@@ -151,7 +151,7 @@ wlAddBtn.onclick = addDomainFromInput;
 wlInput.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); addDomainFromInput(); } };
 
 pauseBtn.onclick = () => {
-  if (!currentHost || !chrome.storage.session) return;
+  if (!chrome.storage.session) { pauseBtn.disabled = true; pauseBtn.title = 'Пауза недоступна в этой версии браузера'; return; } if (!currentHost) return;
   chrome.storage.session.get(['sessionPause'], (res) => {
     const list = Array.isArray(res.sessionPause) ? res.sessionPause : new Array();
     const isNowPaused = !list.includes(currentHost);
@@ -224,9 +224,7 @@ importFile.onchange = (e) => {
         cleanPayload.whitelist = Array.from(new Set(raw.whitelist.map(parseValidDomain).filter(Boolean))).slice(0, 500);
       }
       if (Array.isArray(raw.sandboxHosts)) { cleanPayload.sandboxHosts = Array.from(new Set(raw.sandboxHosts.map(parseValidDomain).filter(Boolean))).slice(0, 100); }
-        if (Array.isArray(raw.trustedSites)) {
-        cleanPayload.trustedSites = Array.from(new Set(raw.trustedSites.map(parseValidDomain).filter(Boolean))).slice(0, 500);
-      }
+        /* trustedSites не импортируются из внешних файлов в целях безопасности (D4) */
       if (raw.mailRecs === 'standard' || raw.mailRecs === 'minimal') {
         cleanPayload.mailRecs = raw.mailRecs;
       }

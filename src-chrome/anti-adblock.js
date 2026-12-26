@@ -33,12 +33,9 @@
     (document.head || document.documentElement).appendChild(st);
   }
 
-  injectShieldStyle();
   chrome.runtime.sendMessage({ type: 'CHECK_PAUSED', url: location.href }, (resp) => {
     if (chrome.runtime.lastError) return;
-    if (resp && resp.disabled) {
-      const st = document.getElementById('ucp-anti-adblock-style');
-      if (st) st.remove();
-    }
+    if (resp && resp.disabled) return;
+    injectShieldStyle();
   });
 })();

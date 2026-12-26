@@ -113,7 +113,7 @@ function updateTabVisuals(tabId, url) { cleanupStaleFrames(tabId);
 
 function syncDynamicDNR() {
   const safeSession = sessionCache.slice(0, 200); const combined = Array.from(new Set(permanentCache.concat(sessionCache))).filter(Boolean);
-  const removeIds = Array.from({ length: 100 }, (_, i) => 900 + i);
+  const removeIds = Array.from({ length: 200 }, (_, i) => 900 + i);
   const addRules = new Array();
 
   const chunkSize = 200;
