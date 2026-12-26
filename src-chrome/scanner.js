@@ -51,22 +51,11 @@ function isInfoAboutAdsLink(el) {
   if (!el) return false;
   if (el.matches && el.matches('textarea, input, [role="search"], [role="combobox"]')) return true;
   if (el.querySelector && el.querySelector('textarea, input, [role="search"], [role="combobox"]')) return true;
-  if (el.querySelector && el.querySelector('iframe, video, ins.adsbygoogle, [id^="yandex_rtb_"], [id^="adfox_"]')) return false;
-  const tag = (el.tagName || '').toUpperCase();
-  if (tag === 'TD' || tag === 'TR' || tag === 'TH' || tag === 'TBODY' || tag === 'TABLE') return true;
-  const hasMedia = el.querySelector && el.querySelector('img, svg, canvas, object, embed');
-  const links = [];
-  if (el.matches && el.matches('a[href]')) links.push(el);
-  if (el.querySelectorAll) links.push(...el.querySelectorAll('a[href]'));
-  if (links.length === 0 && !hasMedia) return true;
-  return links.length > 0 && !hasMedia && links.every((a) => {
-    const href = a.getAttribute('href') || '';
-    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return true;
-    try {
-      const u = new URL(href, location.href);
-      return !/erid=|yclid=|gclid=|utm_medium=cpc|utm_campaign=|an\.yandex|direct\.yandex|adfox|doubleclick|adsystem/i.test(u.href);
-    } catch (e) { return true; }
-  });
+  const a = el.matches && el.matches('a[href]') ? el : (el.querySelector && el.querySelectorAll('a[href]').length === 1 ? el.querySelector('a[href]') : null);
+  if (!a) return false;
+  const txt = (a.innerText || '').trim();
+  const href = a.getAttribute('href') || '';
+  return /^(реклама на сайте|о рекламе|о рекламодателе|размещение рекламы|about ads|adchoices)$/i.test(txt) || /\/advert\//i.test(href);
 }
 function hideEl(el) {
   if (isInfoAboutAdsLink(el)) return;
@@ -253,6 +242,9 @@ function collapseEmptyAvitoCells() {
     }
   });
 }
+
+
+
 function scanPage() {
   if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.id) return;
   collapseEmptyAvitoCells();

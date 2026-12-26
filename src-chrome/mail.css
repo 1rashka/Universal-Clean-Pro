@@ -81,3 +81,57 @@ html.ucp-hide-recs:not(.ucp-disabled) body main [class*="widgets-wrapper"],
 html.ucp-hide-recs:not(.ucp-disabled) body main [class*="info-widgets"] {
   display: none !important;
 }
+
+/* === Очистка рекламы в веб-почте Mail.ru (e.mail.ru / octavius.mail.ru v7.24.0) === */
+html:not(.ucp-disabled) [data-testid="ad-slot"],
+html:not(.ucp-disabled) [data-qa="ad-slot"],
+html:not(.ucp-disabled) [data-test-id*="adv"],
+html:not(.ucp-disabled) [class*="ad-slot"],
+html:not(.ucp-disabled) [class*="AdSlot"],
+html:not(.ucp-disabled) [class*="right-banner"],
+html:not(.ucp-disabled) [class*="RightBanner"],
+html:not(.ucp-disabled) [class*="direct-banner"],
+html:not(.ucp-disabled) [class*="layout__column_right"],
+html:not(.ucp-disabled) a.letter-list-item:has([class*="badge"], [data-testid*="ad"]),
+html:not(.ucp-disabled) div[class*="letter"]:has(span:is([class*="badge"], [class*="label"])):has([href*="trk.mail.ru"], [href*="r.mail.ru"], [href*="an.yandex"]) {
+  display: none !important;
+}
+
+/* === Главная mail.ru: растяжка под поиском и левый вертикальный баннер (v7.24.2) === */
+html:not(.ucp-disabled) [data-testid*="search-banner"],
+html:not(.ucp-disabled) [data-testid*="left-banner"],
+html:not(.ucp-disabled) [class*="search-banner"],
+html:not(.ucp-disabled) [class*="SearchBanner"],
+html:not(.ucp-disabled) [class*="left-banner"],
+html:not(.ucp-disabled) [class*="LeftBanner"],
+html:not(.ucp-disabled) [data-ad-slot],
+html:not(.ucp-disabled) [data-bem*="adv"] {
+  display: none !important;
+}
+
+/* === Универсальная блокировка рекламных слотов VK Ads с <canvas> на mail.ru и app.mail.ru (v7.25.1) === */
+html:not(.ucp-disabled) [class*="banner"]:has(canvas),
+html:not(.ucp-disabled) [class*="Banner"]:has(canvas),
+html:not(.ucp-disabled) [class*="slot"]:has(canvas),
+html:not(.ucp-disabled) [class*="Slot"]:has(canvas),
+html:not(.ucp-disabled) [data-testid*="banner"]:has(canvas),
+html:not(.ucp-disabled) [data-qa*="banner"]:has(canvas),
+html:not(.ucp-disabled) a[target="_blank"]:has(canvas),
+html:not(.ucp-disabled) div:has(> a[target="_blank"] canvas),
+html:not(.ucp-disabled) div:has(> div > a[target="_blank"] canvas) {
+  display: none !important;
+}
+
+/* === Системная блокировка рекламных widget__container VK Ads и промо-балунов (v7.25.2) === */
+html:not(.ucp-disabled) [class*="balloon"][class*="svelte-"],
+html:not(.ucp-disabled) .widget__container:not(:has(#mailbox, [class*="dgm__"], [class*="svelte-"], [class*="weather"], [class*="horoscope"], [class*="calendar"], [class*="cloud"], [class*="vk-"])) {
+  display: none !important;
+}
+
+/* === Мгновенное CSS-скрытие рекламных строк в списке писем без мелькания (v7.25.7) === */
+html:not(.ucp-disabled) a:has(a[href*="trk.mail.ru"], a[href*="r.mail.ru"], a[href*="ad.mail.ru"], a[href*="an.yandex"]),
+html:not(.ucp-disabled) div[role="row"]:has(a[href*="trk.mail.ru"], a[href*="r.mail.ru"], a[href*="ad.mail.ru"], a[href*="an.yandex"]),
+html:not(.ucp-disabled) a[href*="trk.mail.ru"],
+html:not(.ucp-disabled) a[href*="ad.mail.ru"] {
+  display: none !important;
+}
