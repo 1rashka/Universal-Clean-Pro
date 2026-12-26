@@ -1,842 +1,847 @@
 [
     {
-        "id":  100,
-        "priority":  11,
-        "action":  {
-                       "type":  "allowAllRequests"
-                   },
-        "condition":  {
-                          "initiatorDomains":  [
-                                                   "sberbank.ru",
-                                                   "tbank.ru",
-                                                   "vtb.ru",
-                                                   "alfabank.ru",
-                                                   "yookassa.ru",
-                                                   "robokassa.ru",
-                                                   "cloudpayments.ru",
-                                                   "gosuslugi.ru",
-                                                   "nalog.gov.ru"
-                                               ],
-                          "resourceTypes":  [
-                                                "main_frame",
-                                                "sub_frame"
-                                            ]
-                      }
-    },
-    {
-        "id":  46,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||an.yandex.ru^",
-                          "excludedResourceTypes":  [
-                                                        "script"
-                                                    ]
-                      }
-    },
-    {
-        "id":  47,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||yastatic.net/pcode/adfox/",
-                          "excludedResourceTypes":  [
-                                                        "script"
-                                                    ]
-                      }
-    },
-    {
-        "id":  48,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||doubleclick.net^",
-                          "excludedResourceTypes":  [
-                                                        "script"
-                                                    ]
-                      }
-    },
-    {
-        "id":  49,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||googlesyndication.com^",
-                          "excludedResourceTypes":  [
-                                                        "script"
-                                                    ]
-                      }
-    },
-    {
-        "id":  50,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||google-analytics.com^",
-                          "excludedResourceTypes":  [
-                                                        "script"
-                                                    ]
-                      }
-    },
-    {
-        "id":  51,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||googletagmanager.com^",
-                          "excludedResourceTypes":  [
-                                                        "script"
-                                                    ]
-                      }
-    },
-    {
-        "id":  52,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||mc.yandex.ru^",
-                          "excludedResourceTypes":  [
-                                                        "script"
-                                                    ]
-                      }
-    },
-    {
-        "id":  1,
-        "priority":  1,
-        "action":  {
-                       "type":  "redirect",
-                       "redirect":  {
-                                        "extensionPath":  "/stub.js"
-                                    }
-                   },
-        "condition":  {
-                          "urlFilter":  "||an.yandex.ru^",
-                          "resourceTypes":  [
-                                                "script"
-                                            ]
-                      }
-    },
-    {
-        "id":  2,
-        "priority":  2,
-        "action":  {
-                       "type":  "redirect",
-                       "redirect":  {
-                                        "extensionPath":  "/stub.js"
-                                    }
-                   },
-        "condition":  {
-                          "urlFilter":  "||yandex.ru/ads/",
-                          "resourceTypes":  [
-                                                "script"
-                                            ]
-                      }
-    },
-    {
-        "id":  3,
-        "priority":  1,
-        "action":  {
-                       "type":  "redirect",
-                       "redirect":  {
-                                        "extensionPath":  "/stub.js"
-                                    }
-                   },
-        "condition":  {
-                          "urlFilter":  "||yastatic.net/pcode/adfox/",
-                          "resourceTypes":  [
-                                                "script"
-                                            ]
-                      }
-    },
-    {
-        "id":  4,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||adfox.ru^"
-                      }
-    },
-    {
-        "id":  5,
-        "priority":  2,
-        "action":  {
-                       "type":  "redirect",
-                       "redirect":  {
-                                        "extensionPath":  "/stub.js"
-                                    }
-                   },
-        "condition":  {
-                          "urlFilter":  "||ads.vk.com^",
-                          "resourceTypes":  [
-                                                "script"
-                                            ]
-                      }
-    },
-    {
-        "id":  6,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||ad.mail.ru^"
-                      }
-    },
-    {
-        "id":  7,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||trg.mail.ru^"
-                      }
-    },
-    {
-        "id":  8,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||r.mail.ru^",
-                          "resourceTypes":  [
-                                                "script",
-                                                "xmlhttprequest",
-                                                "sub_frame"
-                                            ]
-                      }
-    },
-    {
-        "id":  9,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||trk.mail.ru^"
-                      }
-    },
-    {
-        "id":  10,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||mytarget.ru^"
-                      }
-    },
-    {
-        "id":  11,
-        "priority":  1,
-        "action":  {
-                       "type":  "redirect",
-                       "redirect":  {
-                                        "extensionPath":  "/stub.js"
-                                    }
-                   },
-        "condition":  {
-                          "urlFilter":  "||doubleclick.net^",
-                          "resourceTypes":  [
-                                                "script"
-                                            ]
-                      }
-    },
-    {
-        "id":  12,
-        "priority":  1,
-        "action":  {
-                       "type":  "redirect",
-                       "redirect":  {
-                                        "extensionPath":  "/stub.js"
-                                    }
-                   },
-        "condition":  {
-                          "urlFilter":  "||googlesyndication.com^",
-                          "resourceTypes":  [
-                                                "script"
-                                            ]
-                      }
-    },
-    {
-        "id":  13,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||googleadservices.com^"
-                      }
-    },
-    {
-        "id":  14,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||criteo.com^"
-                      }
-    },
-    {
-        "id":  15,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||criteo.net^"
-                      }
-    },
-    {
-        "id":  16,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||adriver.ru^"
-                      }
-    },
-    {
-        "id":  17,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||smi2.ru^"
-                      }
-    },
-    {
-        "id":  18,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||smi2.net^"
-                      }
-    },
-    {
-        "id":  19,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||buzzoola.com^"
-                      }
-    },
-    {
-        "id":  20,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||relap.io^"
-                      }
-    },
-    {
-        "id":  21,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||hybrid.ai^"
-                      }
-    },
-    {
-        "id":  22,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||betweenx.com^"
-                      }
-    },
-    {
-        "id":  23,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||ads.avito.ru^"
-                      }
-    },
-    {
-        "id":  24,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||b.drom.ru^"
-                      }
-    },
-    {
-        "id":  25,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||ad.drom.ru^"
-                      }
-    },
-    {
-        "id":  26,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||vkvideo.ru^",
-                          "initiatorDomains":  [
-                                                   "mail.ru"
-                                               ],
-                          "resourceTypes":  [
-                                                "sub_frame",
-                                                "media",
-                                                "xmlhttprequest"
-                                            ]
-                      }
-    },
-    {
-        "id":  29,
-        "priority":  1,
-        "action":  {
-                       "type":  "redirect",
-                       "redirect":  {
-                                        "extensionPath":  "/stub.js"
-                                    }
-                   },
-        "condition":  {
-                          "urlFilter":  "||google-analytics.com^",
-                          "resourceTypes":  [
-                                                "script"
-                                            ]
-                      }
-    },
-    {
-        "id":  30,
-        "priority":  1,
-        "action":  {
-                       "type":  "redirect",
-                       "redirect":  {
-                                        "extensionPath":  "/stub.js"
-                                    }
-                   },
-        "condition":  {
-                          "urlFilter":  "||googletagmanager.com^",
-                          "resourceTypes":  [
-                                                "script"
-                                            ]
-                      }
-    },
-    {
-        "id":  31,
-        "priority":  1,
-        "action":  {
-                       "type":  "redirect",
-                       "redirect":  {
-                                        "extensionPath":  "/stub.js"
-                                    }
-                   },
-        "condition":  {
-                          "urlFilter":  "||mc.yandex.ru^",
-                          "resourceTypes":  [
-                                                "script"
-                                            ]
-                      }
-    },
-    {
-        "id":  32,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||top-fwz1.mail.ru^"
-                      }
-    },
-    {
-        "id":  33,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||tns-counter.ru^"
-                      }
-    },
-    {
-        "id":  34,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||hotjar.com^"
-                      }
-    },
-    {
-        "id":  35,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||sentry.io^"
-                      }
-    },
-    {
-        "id":  36,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||mixpanel.com^"
-                      }
-    },
-    {
-        "id":  37,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||amplitude.com^"
-                      }
-    },
-    {
-        "id":  38,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||facebook.net^"
-                      }
-    },
-    {
-        "id":  39,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||taboola.com^"
-                      }
-    },
-    {
-        "id":  40,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||outbrain.com^"
-                      }
-    },
-    {
-        "id":  41,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||newrelic.com^"
-                      }
-    },
-    {
-        "id":  42,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||nr-data.net^"
-                      }
-    },
-    {
-        "id":  43,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||chartbeat.com^"
-                      }
-    },
-    {
-        "id":  44,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||mc.webvisor.org^"
-                      }
-    },
-    {
-        "id":  45,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||mgid.com^"
-                      }
-    },
-    {
-        "id":  53,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||yandex.ru/ads/",
-                          "excludedResourceTypes":  [
-                                                        "script"
-                                                    ]
-                      }
-    },
-    {
-        "id":  101,
-        "priority":  10,
-        "action":  {
-                       "type":  "allow"
-                   },
-        "condition":  {
-                          "initiatorDomains":  [
-                                                   "sdamgia.ru"
-                                               ]
-                      }
-    },
-    {
-        "id":  55,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||ads.vk.com^",
-                          "excludedResourceTypes":  [
-                                                        "script"
-                                                    ]
-                      }
-    },
-    {
-        "id":  60,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||videonow.ru^"
-                      }
-    },
-    {
-        "id":  63,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||plazma.tv^"
-                      }
-    },
-    {
-        "id":  64,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||nativeroll.tv^"
-                      }
-    },
-    {
-        "id":  65,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||viqeo.tv^"
-                      }
-    },
-    {
-        "id":  66,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||seedr.ru^"
-                      }
-    },
-    {
-        "id":  67,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||moevideo.net^"
-                      }
-    },
-    {
-        "id":  68,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||moe.video^"
-                      }
-    },
-    {
-        "id":  69,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||moevideo.com^"
-                      }
-    },
-    {
-        "id":  70,
-        "priority":  1,
-        "action":  {
-                       "type":  "block"
-                   },
-        "condition":  {
-                          "urlFilter":  "||moevideo.club^"
-                      }
-    },
-    {
-        "priority":  10,
-        "condition":  {
-                          "resourceTypes":  [
-                                                "script",
-                                                "xmlhttprequest",
-                                                "sub_frame",
-                                                "image",
-                                                "other"
-                                            ],
-                          "initiatorDomains":  [
-                                                   "mail.ru"
-                                               ],
-                          "urlFilter":  "||ad.mail.ru^"
+        "value":  [
+                      {
+                          "id":  100,
+                          "priority":  11,
+                          "action":  {
+                                         "type":  "allowAllRequests"
+                                     },
+                          "condition":  {
+                                            "initiatorDomains":  [
+                                                                     "sberbank.ru",
+                                                                     "tbank.ru",
+                                                                     "vtb.ru",
+                                                                     "alfabank.ru",
+                                                                     "yookassa.ru",
+                                                                     "robokassa.ru",
+                                                                     "cloudpayments.ru",
+                                                                     "gosuslugi.ru",
+                                                                     "nalog.gov.ru"
+                                                                 ],
+                                            "resourceTypes":  [
+                                                                  "main_frame",
+                                                                  "sub_frame"
+                                                              ]
+                                        }
                       },
-        "id":  80,
-        "action":  {
-                       "type":  "block"
-                   }
-    },
-    {
-        "priority":  10,
-        "condition":  {
-                          "resourceTypes":  [
-                                                "script",
-                                                "xmlhttprequest",
-                                                "sub_frame",
-                                                "image",
-                                                "other"
-                                            ],
-                          "initiatorDomains":  [
-                                                   "mail.ru"
-                                               ],
-                          "urlFilter":  "||rs.mail.ru^"
+                      {
+                          "id":  46,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||an.yandex.ru^",
+                                            "excludedResourceTypes":  [
+                                                                          "script"
+                                                                      ]
+                                        }
                       },
-        "id":  81,
-        "action":  {
-                       "type":  "block"
-                   }
-    },
-    {
-        "priority":  10,
-        "condition":  {
-                          "resourceTypes":  [
-                                                "script",
-                                                "xmlhttprequest",
-                                                "sub_frame",
-                                                "image",
-                                                "ping",
-                                                "other"
-                                            ],
-                          "initiatorDomains":  [
-                                                   "mail.ru"
-                                               ],
-                          "urlFilter":  "||trk.mail.ru^"
+                      {
+                          "id":  47,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||yastatic.net/pcode/adfox/",
+                                            "excludedResourceTypes":  [
+                                                                          "script"
+                                                                      ]
+                                        }
                       },
-        "id":  82,
-        "action":  {
-                       "type":  "block"
-                   }
-    },
-    {
-        "priority":  10,
-        "condition":  {
-                          "resourceTypes":  [
-                                                "script",
-                                                "xmlhttprequest",
-                                                "sub_frame",
-                                                "image",
-                                                "other"
-                                            ],
-                          "initiatorDomains":  [
-                                                   "mail.ru"
-                                               ],
-                          "urlFilter":  "||https://my.com^"
+                      {
+                          "id":  48,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||doubleclick.net^",
+                                            "excludedResourceTypes":  [
+                                                                          "script"
+                                                                      ]
+                                        }
                       },
-        "id":  83,
-        "action":  {
-                       "type":  "block"
-                   }
-    },
-    {
-        "priority":  10,
-        "condition":  {
-                          "resourceTypes":  [
-                                                "script",
-                                                "xmlhttprequest",
-                                                "sub_frame",
-                                                "image"
-                                            ],
-                          "initiatorDomains":  [
-                                                   "mail.ru"
-                                               ],
-                          "urlFilter":  "||relap.io^"
+                      {
+                          "id":  49,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||googlesyndication.com^",
+                                            "excludedResourceTypes":  [
+                                                                          "script"
+                                                                      ]
+                                        }
                       },
-        "id":  84,
-        "action":  {
-                       "type":  "block"
-                   }
+                      {
+                          "id":  50,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||google-analytics.com^",
+                                            "excludedResourceTypes":  [
+                                                                          "script"
+                                                                      ]
+                                        }
+                      },
+                      {
+                          "id":  51,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||googletagmanager.com^",
+                                            "excludedResourceTypes":  [
+                                                                          "script"
+                                                                      ]
+                                        }
+                      },
+                      {
+                          "id":  52,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||mc.yandex.ru^",
+                                            "excludedResourceTypes":  [
+                                                                          "script"
+                                                                      ]
+                                        }
+                      },
+                      {
+                          "id":  1,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "redirect",
+                                         "redirect":  {
+                                                          "extensionPath":  "/stub.js"
+                                                      }
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||an.yandex.ru^",
+                                            "resourceTypes":  [
+                                                                  "script"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  2,
+                          "priority":  2,
+                          "action":  {
+                                         "type":  "redirect",
+                                         "redirect":  {
+                                                          "extensionPath":  "/stub.js"
+                                                      }
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||yandex.ru/ads/",
+                                            "resourceTypes":  [
+                                                                  "script"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  3,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "redirect",
+                                         "redirect":  {
+                                                          "extensionPath":  "/stub.js"
+                                                      }
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||yastatic.net/pcode/adfox/",
+                                            "resourceTypes":  [
+                                                                  "script"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  4,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||adfox.ru^"
+                                        }
+                      },
+                      {
+                          "id":  5,
+                          "priority":  2,
+                          "action":  {
+                                         "type":  "redirect",
+                                         "redirect":  {
+                                                          "extensionPath":  "/stub.js"
+                                                      }
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||ads.vk.com^",
+                                            "resourceTypes":  [
+                                                                  "script"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  6,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||ad.mail.ru^"
+                                        }
+                      },
+                      {
+                          "id":  7,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||trg.mail.ru^"
+                                        }
+                      },
+                      {
+                          "id":  8,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||r.mail.ru^",
+                                            "resourceTypes":  [
+                                                                  "script",
+                                                                  "xmlhttprequest",
+                                                                  "sub_frame"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  9,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||trk.mail.ru^"
+                                        }
+                      },
+                      {
+                          "id":  10,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||mytarget.ru^"
+                                        }
+                      },
+                      {
+                          "id":  11,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "redirect",
+                                         "redirect":  {
+                                                          "extensionPath":  "/stub.js"
+                                                      }
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||doubleclick.net^",
+                                            "resourceTypes":  [
+                                                                  "script"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  12,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "redirect",
+                                         "redirect":  {
+                                                          "extensionPath":  "/stub.js"
+                                                      }
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||googlesyndication.com^",
+                                            "resourceTypes":  [
+                                                                  "script"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  13,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||googleadservices.com^"
+                                        }
+                      },
+                      {
+                          "id":  14,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||criteo.com^"
+                                        }
+                      },
+                      {
+                          "id":  15,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||criteo.net^"
+                                        }
+                      },
+                      {
+                          "id":  16,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||adriver.ru^"
+                                        }
+                      },
+                      {
+                          "id":  17,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||smi2.ru^"
+                                        }
+                      },
+                      {
+                          "id":  18,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||smi2.net^"
+                                        }
+                      },
+                      {
+                          "id":  19,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||buzzoola.com^"
+                                        }
+                      },
+                      {
+                          "id":  20,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||relap.io^"
+                                        }
+                      },
+                      {
+                          "id":  21,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||hybrid.ai^"
+                                        }
+                      },
+                      {
+                          "id":  22,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||betweenx.com^"
+                                        }
+                      },
+                      {
+                          "id":  23,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||ads.avito.ru^"
+                                        }
+                      },
+                      {
+                          "id":  24,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||b.drom.ru^"
+                                        }
+                      },
+                      {
+                          "id":  25,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||ad.drom.ru^"
+                                        }
+                      },
+                      {
+                          "id":  26,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||vkvideo.ru^",
+                                            "initiatorDomains":  [
+                                                                     "mail.ru"
+                                                                 ],
+                                            "resourceTypes":  [
+                                                                  "sub_frame",
+                                                                  "media",
+                                                                  "xmlhttprequest"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  29,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "redirect",
+                                         "redirect":  {
+                                                          "extensionPath":  "/stub.js"
+                                                      }
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||google-analytics.com^",
+                                            "resourceTypes":  [
+                                                                  "script"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  30,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "redirect",
+                                         "redirect":  {
+                                                          "extensionPath":  "/stub.js"
+                                                      }
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||googletagmanager.com^",
+                                            "resourceTypes":  [
+                                                                  "script"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  31,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "redirect",
+                                         "redirect":  {
+                                                          "extensionPath":  "/stub.js"
+                                                      }
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||mc.yandex.ru^",
+                                            "resourceTypes":  [
+                                                                  "script"
+                                                              ]
+                                        }
+                      },
+                      {
+                          "id":  32,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||top-fwz1.mail.ru^"
+                                        }
+                      },
+                      {
+                          "id":  33,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||tns-counter.ru^"
+                                        }
+                      },
+                      {
+                          "id":  34,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||hotjar.com^"
+                                        }
+                      },
+                      {
+                          "id":  35,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||sentry.io^"
+                                        }
+                      },
+                      {
+                          "id":  36,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||mixpanel.com^"
+                                        }
+                      },
+                      {
+                          "id":  37,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||amplitude.com^"
+                                        }
+                      },
+                      {
+                          "id":  38,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||facebook.net^"
+                                        }
+                      },
+                      {
+                          "id":  39,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||taboola.com^"
+                                        }
+                      },
+                      {
+                          "id":  40,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||outbrain.com^"
+                                        }
+                      },
+                      {
+                          "id":  41,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||newrelic.com^"
+                                        }
+                      },
+                      {
+                          "id":  42,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||nr-data.net^"
+                                        }
+                      },
+                      {
+                          "id":  43,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||chartbeat.com^"
+                                        }
+                      },
+                      {
+                          "id":  44,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||mc.webvisor.org^"
+                                        }
+                      },
+                      {
+                          "id":  45,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||mgid.com^"
+                                        }
+                      },
+                      {
+                          "id":  53,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||yandex.ru/ads/",
+                                            "excludedResourceTypes":  [
+                                                                          "script"
+                                                                      ]
+                                        }
+                      },
+                      {
+                          "id":  101,
+                          "priority":  10,
+                          "action":  {
+                                         "type":  "allow"
+                                     },
+                          "condition":  {
+                                            "initiatorDomains":  [
+                                                                     "sdamgia.ru"
+                                                                 ]
+                                        }
+                      },
+                      {
+                          "id":  55,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||ads.vk.com^",
+                                            "excludedResourceTypes":  [
+                                                                          "script"
+                                                                      ]
+                                        }
+                      },
+                      {
+                          "id":  60,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||videonow.ru^"
+                                        }
+                      },
+                      {
+                          "id":  63,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||plazma.tv^"
+                                        }
+                      },
+                      {
+                          "id":  64,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||nativeroll.tv^"
+                                        }
+                      },
+                      {
+                          "id":  65,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||viqeo.tv^"
+                                        }
+                      },
+                      {
+                          "id":  66,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||seedr.ru^"
+                                        }
+                      },
+                      {
+                          "id":  67,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||moevideo.net^"
+                                        }
+                      },
+                      {
+                          "id":  68,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||moe.video^"
+                                        }
+                      },
+                      {
+                          "id":  69,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||moevideo.com^"
+                                        }
+                      },
+                      {
+                          "id":  70,
+                          "priority":  1,
+                          "action":  {
+                                         "type":  "block"
+                                     },
+                          "condition":  {
+                                            "urlFilter":  "||moevideo.club^"
+                                        }
+                      },
+                      {
+                          "priority":  10,
+                          "condition":  {
+                                            "resourceTypes":  [
+                                                                  "script",
+                                                                  "xmlhttprequest",
+                                                                  "sub_frame",
+                                                                  "image",
+                                                                  "other"
+                                                              ],
+                                            "initiatorDomains":  [
+                                                                     "mail.ru"
+                                                                 ],
+                                            "urlFilter":  "||ad.mail.ru^"
+                                        },
+                          "id":  80,
+                          "action":  {
+                                         "type":  "block"
+                                     }
+                      },
+                      {
+                          "priority":  10,
+                          "condition":  {
+                                            "resourceTypes":  [
+                                                                  "script",
+                                                                  "xmlhttprequest",
+                                                                  "sub_frame",
+                                                                  "image",
+                                                                  "other"
+                                                              ],
+                                            "initiatorDomains":  [
+                                                                     "mail.ru"
+                                                                 ],
+                                            "urlFilter":  "||rs.mail.ru^"
+                                        },
+                          "id":  81,
+                          "action":  {
+                                         "type":  "block"
+                                     }
+                      },
+                      {
+                          "priority":  10,
+                          "condition":  {
+                                            "resourceTypes":  [
+                                                                  "script",
+                                                                  "xmlhttprequest",
+                                                                  "sub_frame",
+                                                                  "image",
+                                                                  "ping",
+                                                                  "other"
+                                                              ],
+                                            "initiatorDomains":  [
+                                                                     "mail.ru"
+                                                                 ],
+                                            "urlFilter":  "||trk.mail.ru^"
+                                        },
+                          "id":  82,
+                          "action":  {
+                                         "type":  "block"
+                                     }
+                      },
+                      {
+                          "priority":  10,
+                          "condition":  {
+                                            "resourceTypes":  [
+                                                                  "script",
+                                                                  "xmlhttprequest",
+                                                                  "sub_frame",
+                                                                  "image",
+                                                                  "other"
+                                                              ],
+                                            "initiatorDomains":  [
+                                                                     "mail.ru"
+                                                                 ],
+                                            "urlFilter":  "||https://my.com^"
+                                        },
+                          "id":  83,
+                          "action":  {
+                                         "type":  "block"
+                                     }
+                      },
+                      {
+                          "priority":  10,
+                          "condition":  {
+                                            "resourceTypes":  [
+                                                                  "script",
+                                                                  "xmlhttprequest",
+                                                                  "sub_frame",
+                                                                  "image"
+                                                              ],
+                                            "initiatorDomains":  [
+                                                                     "mail.ru"
+                                                                 ],
+                                            "urlFilter":  "||relap.io^"
+                                        },
+                          "id":  84,
+                          "action":  {
+                                         "type":  "block"
+                                     }
+                      }
+                  ],
+        "Count":  68
     }
 ]
