@@ -49,6 +49,8 @@ const hiddenSet = new WeakSet();
 let hiddenCount = 0;
 function isInfoAboutAdsLink(el) {
   if (!el) return false;
+  if (el.matches && el.matches('textarea, input, [role="search"], [role="combobox"]')) return true;
+  if (el.querySelector && el.querySelector('textarea, input, [role="search"], [role="combobox"]')) return true;
   if (el.querySelector && el.querySelector('iframe, video, ins.adsbygoogle, [id^="yandex_rtb_"], [id^="adfox_"]')) return false;
   const tag = (el.tagName || '').toUpperCase();
   if (tag === 'TD' || tag === 'TR' || tag === 'TH' || tag === 'TBODY' || tag === 'TABLE') return true;
@@ -223,10 +225,10 @@ function killInReadVideoAds() {
   });
 }
 function collapseEmptyAdWrappers() {
-  if (isDisabled || isSdamGia) return;
+  if (isDisabled || isSdamGia || /(^|\.)(google|yandex|ya)\.(com|ru)$/i.test(location.hostname)) return;
   document.querySelectorAll('div, center, tr').forEach((box) => {
     if (hiddenSet.has(box) || box === document.body || box === document.documentElement) return;
-    if (box.querySelector('a, img, input, form, table, h1, h2, h3, p, ul, ol, video, canvas')) return;
+    if (box.querySelector('a, img, input, textarea, select, button, form, table, h1, h2, h3, p, ul, ol, video, canvas, [role="search"], [role="combobox"], [contenteditable="true"]')) return;
     const rect = box.getBoundingClientRect();
     if (rect.width >= 200 && rect.height >= 90 && rect.height <= 450) {
       const text = (box.innerText || '').trim();
