@@ -50,7 +50,13 @@
                                             "fast.css"
                                         ],
                                 "exclude_matches":  [
-                                                        "*://*.sdamgia.ru/**://*about:sanitized* *://*.recaptcha.net/* *://*about:sanitized* *://*about:sanitized* *://*about:sanitized* *://https://cloudflare.com*"
+                                                        "*://*.sdamgia.ru/**://*about:sanitized* *://*.recaptcha.net/* *://*about:sanitized* *://*about:sanitized* *://*about:sanitized* *://https://cloudflare.com*",
+                                                        "*://*.hcaptcha.com/*",
+                                                        "*://*.recaptcha.net/*",
+                                                        "*://*.geetest.com/*",
+                                                        "*://*.arkoselabs.com/*",
+                                                        "*://*.funcaptcha.com/*",
+                                                        "*://*.cloudflare.com/*"
                                                     ]
                             },
                             {
@@ -75,9 +81,12 @@
                                            "scanner.js"
                                        ],
                                 "exclude_matches":  [
-                                                        "*://*about:sanitized*",
+                                                        "*://*.hcaptcha.com/*",
                                                         "*://*.recaptcha.net/*",
-                                                        "*://https://cloudflare.com*"
+                                                        "*://*.geetest.com/*",
+                                                        "*://*.arkoselabs.com/*",
+                                                        "*://*.funcaptcha.com/*",
+                                                        "*://*.cloudflare.com/*"
                                                     ]
                             },
                             {
