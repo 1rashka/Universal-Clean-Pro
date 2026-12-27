@@ -1,5 +1,23 @@
 [
     {
+        "id":  102,
+        "priority":  11,
+        "action":  {
+                       "type":  "allow"
+                   },
+        "condition":  {
+                          "initiatorDomains":  [
+                                                   "hcaptcha.com",
+                                                   "recaptcha.net",
+                                                   "geetest.com",
+                                                   "arkoselabs.com",
+                                                   "funcaptcha.com",
+                                                   "cloudflare.com",
+                                                   "deepseek.com"
+                                               ]
+                      }
+    },
+    {
         "id":  100,
         "priority":  11,
         "action":  {

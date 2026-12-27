@@ -50,7 +50,7 @@
                                             "fast.css"
                                         ],
                                 "exclude_matches":  [
-                                                        "*://*.sdamgia.ru/*"
+                                                        "*://*.sdamgia.ru/**://*about:sanitized* *://*.recaptcha.net/* *://*about:sanitized* *://*about:sanitized* *://*about:sanitized* *://https://cloudflare.com*"
                                                     ]
                             },
                             {
@@ -73,7 +73,12 @@
                                 "run_at":  "document_idle",
                                 "js":  [
                                            "scanner.js"
-                                       ]
+                                       ],
+                                "exclude_matches":  [
+                                                        "*://*about:sanitized*",
+                                                        "*://*.recaptcha.net/*",
+                                                        "*://https://cloudflare.com*"
+                                                    ]
                             },
                             {
                                 "matches":  [
