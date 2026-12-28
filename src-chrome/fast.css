@@ -53,3 +53,5 @@ html:not(.ucp-disabled) center:has(> [class*="adfinity"]) {
   margin: 0 !important;
   padding: 0 !important;
 }
+/* RuTracker ad blocks */
+#bn-top-block, [id^="bn-"], .bn-idx, .bn-block, a.p-ext-link[href*="viewtopic.php?t="] img, img[src*="rutrk.org"] { display: none !important; visibility: hidden !important; height: 0 !important; max-height: 0 !important; overflow: hidden !important; }

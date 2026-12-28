@@ -401,3 +401,26 @@ if (isMailRu) {
   hideSvelteMailWidgets();
   }, 500);
 }
+
+// === RuTracker Ad Cleaner (v7.26.3) ===
+(function cleanRuTracker() {
+  if (!location.hostname.includes('rutracker.')) return;
+  const run = () => {
+    const selectors = [
+      '#bn-top-block',
+      '[id^="bn-"]',
+      '.bn-idx',
+      '.bn-block',
+      'a.p-ext-link[href*="viewtopic.php?t="]',
+      'img[src*="rutrk.org"]'
+    ];
+    document.querySelectorAll(selectors.join(',')).forEach((el) => {
+      if (el.tagName === 'A' && !el.querySelector('img')) return;
+      const wrap = el.closest('td.tCenter.w100') || el.closest('div[style*="padding: 6px"]') || el;
+      wrap.style.setProperty('display', 'none', 'important');
+      wrap.remove();
+    });
+  };
+  run();
+  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
+})();

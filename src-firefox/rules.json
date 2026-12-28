@@ -836,5 +836,22 @@
                                                 "image"
                                             ]
                       }
+    },
+    {
+        "id":  103,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||rutrk.org^",
+                          "resourceTypes":  [
+                                                "image",
+                                                "sub_frame",
+                                                "script",
+                                                "xmlhttprequest",
+                                                "media"
+                                            ]
+                      }
     }
 ]
