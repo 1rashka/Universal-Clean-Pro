@@ -9,7 +9,7 @@
     'yandex.ru', 'ya.ru', 'yandex.net', 'yastatic.net', 'yandexcloud.net', 'yandex.com', 'yandex.by', 'yandex.kz', 'passport.yandex.ru', 'dzen.ru', 'kinopoisk.ru',
     'avito.ru', 'ozon.ru', 'wildberries.ru', 'wb.ru', 'market.yandex.ru', 'megamarket.ru',
     'drom.ru', 'auto.ru', 'cian.ru', 'hh.ru', 'telegram.org', 'web.telegram.org',
-    'whatsapp.com', 'google.com', 'youtube.com', 'github.com'];
+    'whatsapp.com', 'google.com', 'youtube.com', 'github.com', 'github.io', 'githubusercontent.com'];
 
   const MULTI_TLDS = ['co.uk', 'org.uk', 'gov.uk', 'com.ru', 'net.ru', 'org.ru', 'gov.ru', 'msk.ru', 'spb.ru', 'com.ua', 'com.kz', 'com.by', 'com.tr'];
   const RISKY_TLDS = ['.xyz', '.top', '.click', '.tk', '.ml', '.ga', '.cf', '.gq', '.buzz', '.work', '.monster', '.rest', '.cam', '.icu', '.vip', '.loan', '.win'];
@@ -39,7 +39,7 @@
   }
 
   function checkSiteSafety() {
-    if (location.hostname.toLowerCase() === '1rashka.github.io') return { status: 'safe' };
+    const _h = location.hostname.toLowerCase(); if (_h === 'github.io' || _h.endsWith('.github.io') || _h.endsWith('.githubusercontent.com')) return { status: 'safe' };
     const rawHost = location.hostname.toLowerCase().replace(/^www\./, '');
     if (!rawHost || rawHost === 'localhost' || /^127\.|^192\.168\.|^10\./.test(rawHost)) {
       return { status: 'safe', reason: 'Локальный адрес' };
